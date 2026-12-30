@@ -169,7 +169,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 40px;font-size:var(--
 footer .legal{display:grid;gap:18px;font-size:var(--s-xs);line-height:1.55}
 footer .legal p{margin:0}
 footer .legal b{color:var(--fg);font-weight:500}
-footer .disclaimer{color:var(--fg);font-size:var(--s-sm);max-width:70ch}
+footer .disclaimer{color:var(--fg);font-size:var(--s-sm);max-width:none;text-wrap:balance}
 footer .orgs{display:grid;gap:14px 40px}
 @media (min-width:760px){footer .orgs{grid-template-columns:1fr 1fr}}
 

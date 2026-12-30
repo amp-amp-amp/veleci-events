@@ -195,7 +195,7 @@ ${ev.invited_options.map((o) => `              <option>${esc(o)}</option>`).join
     <div class="orgs">
 ${ev.legal.entities.map((e) => `      <p><b>${esc(e.name)}</b><br>${e.lines.map(esc).join("<br>")}</p>`).join("\n")}
     </div>
-    <p class="contact">${esc(ev.legal.contact)}</p>
+    <p class="contact">${esc(ev.legal.contact)}${ev.consent_text.includes("{privacy}") ? ` · <a href="/${esc(ev.slug)}-privacy">Privacy notice</a>` : ""}</p>
   </div>
 </footer>
 </div>
