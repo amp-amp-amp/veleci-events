@@ -62,7 +62,7 @@
     "when_full": "Wednesday, 20 January 2027, 12:00–13:30 (Dubai)",
     "where": "Zoom, link sent by email",
     "language": "English",
-    "privacy_note": "Your data is stored in Western Europe, seen only by the organisers and deleted 12 months after the webinar. To access or delete it, or to withdraw consent, write to contact@veleci.com.",
+    "privacy_note": "We delete your details 12 months after the webinar. To access or delete them, or to withdraw consent, write to contact@veleci.com.",
     "done_text": "Thank you. Once your registration is confirmed, we will send your Zoom link to {email}."
   },
   "speakers": [
