@@ -7,8 +7,8 @@ export const UI = {
     turnstileLang: "en",
     sr: { date: "Date", time: "Time", format: "Format" },
     audience: "Who should attend",
-    apply: "Register to attend",
-    sections: { themes: "What we will cover", speakers: "Speakers", organisers: "Hosted by", programme: "Programme", apply: "Register to attend" },
+    apply: "Register now",
+    sections: { themes: "Overview", speakers: "Speakers", organisers: "Hosted by", programme: "Programme", apply: "Register" },
     facts: { when: "When", where: "Where", language: "Language" },
     form: {
       name: "Full name", organisation: "Organisation", position: "Position", email: "Email", country: "Country",
