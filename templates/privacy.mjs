@@ -48,6 +48,9 @@ ${entities}
   <h2>Who receives it</h2>
   <p>The organisers and the services we use to run the webinar: Cloudflare (website and bot protection), Zoom (the webinar) and Attio (contact management). Your data may be processed outside your country, including in the EU and the UAE.</p>
 
+  <h2>Security</h2>
+  <p>Access to your data is limited to authorised staff of the organisers. We use appropriate technical and organisational measures to keep it secure.</p>
+
   <h2>How long we keep it</h2>
   <p>We delete your details 12 months after the webinar. If you asked for invitations and updates, we keep your name and email until you unsubscribe.</p>
 
