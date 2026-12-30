@@ -1,133 +1,424 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Заявки на вебинары</title>
+<title>Registrations · VELECI Events</title>
+<link rel="icon" href="/assets/favicon-32.png">
 <style>
-:root{--bg:#0b0b0d;--panel:#131317;--fg:#f1efea;--muted:#9d9ca5;--line:#26262c;--blue:#4a74ff;
-  --new:#9aa4ff;--ok:#5fcf8f;--no:#ff8a7a;--hold:#f2b45a;color-scheme:dark;
-  --f:"Roboto","Helvetica Neue",Arial,sans-serif;--fc:"Roboto Condensed","Arial Narrow",Arial,sans-serif}
+@font-face{font-family:'Roboto';font-weight:400;font-display:swap;src:url(/assets/fonts/roboto-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2116,U+2190-2199}
+@font-face{font-family:'Roboto';font-weight:400;font-display:swap;src:url(/assets/fonts/roboto-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491}
+@font-face{font-family:'Roboto';font-weight:500;font-display:swap;src:url(/assets/fonts/roboto-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2116,U+2190-2199}
+@font-face{font-family:'Roboto';font-weight:500;font-display:swap;src:url(/assets/fonts/roboto-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491}
+@font-face{font-family:'Roboto Condensed';font-weight:400;font-display:swap;src:url(/assets/fonts/roboto-condensed-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Roboto Condensed';font-weight:400;font-display:swap;src:url(/assets/fonts/roboto-condensed-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491}
+@font-face{font-family:'Roboto Condensed';font-weight:500;font-display:swap;src:url(/assets/fonts/roboto-condensed-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Roboto Condensed';font-weight:500;font-display:swap;src:url(/assets/fonts/roboto-condensed-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491}
+:root{
+  --bg:#0a0a0c;--panel:#121216;--panel2:#18181d;--hover:#1c1c22;--fg:#f1efea;--muted:#9a99a3;--faint:#6d6c76;--line:#24242a;--line2:#2f2f37;
+  --blue:#4a74ff;--new:#9aa4ff;--ok:#5fcf8f;--no:#ff8a7a;--hold:#f2b45a;
+  --f:"Roboto","Helvetica Neue",Arial,sans-serif;--fc:"Roboto Condensed","Arial Narrow",Arial,sans-serif;
+  color-scheme:dark
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 14px/1.45 var(--f)}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:14px max(16px,env(safe-area-inset-right))}
-.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;max-width:1400px;margin:0 auto}
-h1{font:500 18px/1 var(--fc);letter-spacing:.04em;text-transform:uppercase;margin:0 12px 0 0}
-select,input[type=search]{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
-input[type=search]{min-width:220px}
-.btn{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
-.btn:hover{border-color:#3b3b44}
-.btn.primary{background:var(--blue);border-color:var(--blue)}
-.spacer{flex:1}
-.counts{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;background:transparent;color:var(--fg);font:inherit;font-variant-numeric:tabular-nums}
-.chip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-main{max-width:1400px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 60px}
-.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-table{border-collapse:collapse;width:100%;min-width:1050px}
-th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
-th{font:500 11px/1.2 var(--fc);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--panel);position:sticky;top:0}
-tr:last-child td{border-bottom:0}
-td.when{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
-.name{font-weight:500}
-.sub{color:var(--muted)}
-.q{max-width:280px;white-space:pre-wrap;color:var(--muted)}
-.status{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;border:1px solid currentColor}
-.s-new{color:var(--new)}.s-approved{color:var(--ok)}.s-rejected{color:var(--no)}.s-hold{color:var(--hold)}
-.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.acts button{font-size:12px;padding:4px 9px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
-.acts button.on{border-color:currentColor}
-.acts .a-approved.on{color:var(--ok)}.acts .a-rejected.on{color:var(--no)}.acts .a-hold.on{color:var(--hold)}
-textarea.note{width:100%;min-width:180px;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit;font-size:13px;resize:vertical;min-height:34px}
-.meta{font-size:12px;color:var(--muted);margin-top:4px}
-.empty{padding:40px;text-align:center;color:var(--muted)}
-.toast{position:fixed;right:16px;bottom:16px;background:var(--fg);color:var(--bg);padding:10px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
-.toast.show{opacity:1}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 14px/1.45 var(--f);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.cap{font:500 11px/1.2 var(--fc);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+
+/* Shell */
+.app{display:grid;grid-template-columns:288px minmax(0,1fr);min-height:100%}
+aside{border-right:1px solid var(--line);background:var(--panel);padding:20px 14px 24px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px}
+.brand img{height:16px;width:auto;display:block}
+.brand span{color:var(--faint);font:400 13px/1 var(--fc);letter-spacing:.08em;text-transform:uppercase}
+.evlist{display:grid;gap:6px}
+.grp{padding:14px 8px 4px}.grp:first-child{padding-top:0}
+.more{background:transparent;border:1px dashed var(--line2);border-radius:10px;padding:10px;color:var(--muted);cursor:pointer;font-size:13px}.more:hover{color:var(--fg)}
+.ev{display:grid;gap:4px;text-align:left;width:100%;background:transparent;border:1px solid transparent;border-radius:10px;padding:12px;cursor:pointer}
+.ev:hover{background:var(--hover)}
+.ev[aria-current=true]{background:var(--panel2);border-color:var(--line2)}
+.ev .t{font:500 15px/1.25 var(--fc);letter-spacing:.01em}
+.ev .d{color:var(--muted);font-size:12.5px}
+.ev .c{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;white-space:nowrap;font-size:12.5px;color:var(--muted);margin-top:2px}
+.ev .c b{font-weight:500;color:var(--new)}
+.tag{display:inline-flex;align-items:center;gap:5px;font:500 10.5px/1 var(--fc);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 7px}
+.tag.open{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.tag.open::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.evselect{display:none}
+main{min-width:0;padding:28px max(28px,env(safe-area-inset-right)) 80px 32px}
+
+/* Event header */
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;justify-content:space-between}
+.head h1{margin:6px 0 0;font:400 clamp(26px,3vw,36px)/1.05 var(--fc);letter-spacing:.01em;text-transform:uppercase}
+.head .sub{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);margin-top:10px;font-size:13px}
+.head .sub a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line2)}
+.head .sub a:hover{border-color:var(--fg)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:7px;background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:8px 12px;cursor:pointer;text-decoration:none;color:var(--fg);white-space:nowrap;font-size:13px}
+.btn:hover{border-color:#44444e}
+.btn.primary{background:var(--blue);border-color:var(--blue)}
+.btn svg{width:15px;height:15px;flex:none}
+
+/* Stat tiles = status filters */
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:24px 0 18px}
+.tile{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px 13px;cursor:pointer;position:relative}
+.tile:hover{border-color:var(--line2)}
+.tile[aria-pressed=true]{border-color:var(--fg);background:var(--panel2)}
+.tile .v{font:400 30px/1 var(--fc);margin-top:8px}
+.tile .cap{display:flex;align-items:center;gap:7px}
+.tile .cap i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.t-new .cap i{color:var(--new)}.t-approved .cap i{color:var(--ok)}.t-hold .cap i{color:var(--hold)}.t-rejected .cap i{color:var(--no)}
+.t-all .cap i{display:none}
+
+/* Toolbar */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.search{position:relative;flex:1 1 260px;max-width:420px}
+.search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 12px 9px 34px;color:var(--fg);font:inherit}
+.search input:focus{border-color:var(--line2);outline:none}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--faint)}
+.bulk{display:none;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:5px 6px 5px 12px;font-size:13px}
+.bulk.on{display:flex}
+.bulk button{background:transparent;border:1px solid var(--line2);border-radius:6px;padding:5px 9px;cursor:pointer;font-size:12.5px}
+.bulk button:hover{background:var(--hover)}
+
+/* Table */
+.list{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.row{display:grid;grid-template-columns:36px minmax(0,2.3fr) minmax(0,1fr) minmax(0,1.3fr) 110px 252px;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid var(--line);cursor:pointer}
+.row:first-child{border-top:0}
+.row.hd{cursor:default;background:var(--panel2);padding-block:9px}
+.row:not(.hd):hover{background:var(--hover)}
+.row.sel{background:color-mix(in srgb,var(--blue) 9%,var(--panel))}
+.row.active{box-shadow:inset 3px 0 0 var(--fg)}
+.cell{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who .n{font-weight:500}
+.who .o{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.dim{color:var(--muted);font-size:13px}
+.qmark{display:inline-block;margin-left:6px;color:var(--faint);font-size:12px}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--blue);margin:0;cursor:pointer}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-width:122px;gap:6px;border-radius:999px;padding:3px 10px 3px 8px;font-size:12px;border:1px solid currentColor;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.s-new{color:var(--new)}.s-approved{color:var(--ok)}.s-rejected{color:var(--no)}.s-hold{color:var(--hold)}
+.quick{display:flex;gap:6px;justify-content:flex-end}
+.qb{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;border:1px solid var(--line2);background:transparent;cursor:pointer;color:var(--muted)}
+.qb svg{width:15px;height:15px}
+.qb:hover{color:var(--fg);background:var(--panel2)}
+.qb.on.a-approved{color:var(--ok);border-color:currentColor}
+.qb.on.a-hold{color:var(--hold);border-color:currentColor}
+.qb.on.a-rejected{color:var(--no);border-color:currentColor}
+.empty{padding:56px 20px;text-align:center;color:var(--muted)}
+
+/* Drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .18s;z-index:20}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100vw);background:var(--panel);border-left:1px solid var(--line2);transform:translateX(100%);transition:transform .2s ease;z-index:21;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+.open .scrim{opacity:1;pointer-events:auto}
+.open .drawer{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px 14px 22px;border-bottom:1px solid var(--line);padding-top:max(14px,env(safe-area-inset-top,0px))}
+.dh .nav{display:flex;gap:6px}
+.db{overflow:auto;padding:22px 22px 28px;display:grid;gap:22px;align-content:start}
+.db h2{margin:0;font:400 26px/1.1 var(--fc);text-transform:uppercase;letter-spacing:.01em}
+.db .role{color:var(--muted);margin-top:6px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.seg button{background:transparent;border:0;border-left:1px solid var(--line2);padding:9px 4px;white-space:nowrap;cursor:pointer;font-size:13px;color:var(--muted)}
+.seg button:first-child{border-left:0}
+.seg button:hover{background:var(--hover);color:var(--fg)}
+.seg button[aria-pressed=true].k-new{background:color-mix(in srgb,var(--new) 16%,transparent);color:var(--new)}
+.seg button[aria-pressed=true].k-approved{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.seg button[aria-pressed=true].k-hold{background:color-mix(in srgb,var(--hold) 16%,transparent);color:var(--hold)}
+.seg button[aria-pressed=true].k-rejected{background:color-mix(in srgb,var(--no) 16%,transparent);color:var(--no)}
+dl.facts{display:grid;grid-template-columns:132px minmax(0,1fr);gap:11px 14px;margin:0}
+dl.facts dt{color:var(--muted);font-size:13px}
+dl.facts dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.copy{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;padding:0;cursor:pointer;color:var(--fg);text-align:left}
+.copy svg{width:14px;height:14px;color:var(--faint);flex:none}
+.copy:hover svg{color:var(--fg)}
+.block{display:grid;gap:8px}
+.quote{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{width:100%;min-height:84px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--fg);font:inherit;resize:vertical}
+textarea:focus{outline:none;border-color:var(--line2)}
+.meta{color:var(--faint);font-size:12.5px}
+.yes{color:var(--ok)}.no{color:var(--muted)}
+.keys{color:var(--faint);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+kbd{font:500 11px/1 var(--f);border:1px solid var(--line2);border-bottom-width:2px;border-radius:4px;padding:2px 5px;color:var(--muted)}
+
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);background:var(--fg);color:var(--bg);padding:9px 14px;border-radius:8px;opacity:0;transition:.18s;pointer-events:none;z-index:30;font-size:13px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){
+  .row{grid-template-columns:36px minmax(0,2fr) minmax(0,1.2fr) 110px 252px}
+  .row .c-country{display:none}
+}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px max(16px,env(safe-area-inset-left,0px)) 14px max(16px,env(safe-area-inset-right,0px))}
+  .brand{padding:0 0 12px}
+  .evlist{display:none}
+  .evselect{display:block;width:100%;background:var(--panel2);border:1px solid var(--line2);border-radius:8px;color:var(--fg);padding:10px 12px;font:inherit}
+  main{padding:20px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px))}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tile{padding:11px 12px}
+  .tile .v{font-size:24px}
+  .row.hd{display:none}
+  .row{grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"cb who st" "cb inv inv";row-gap:6px}
+  .row .c-cb{grid-area:cb;align-self:start;padding-top:2px}
+  .row .who{grid-area:who}
+  .row .c-inv{grid-area:inv;white-space:normal}
+  .row .c-st{grid-area:st}
+  .row .c-country,.row .c-date,.row .quick{display:none}
+}
+@media (max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles .t-all{grid-column:1/-1}}
 </style>
 </head>
 <body>
-<header>
-  <div class="bar">
-    <h1>Заявки</h1>
-    <select id="ev" aria-label="Вебинар"></select>
-    <div class="counts" id="counts"></div>
-    <input type="search" id="q" placeholder="Поиск: имя, организация, email">
-    <span class="spacer"></span>
-    <button class="btn" id="copy">Скопировать email одобренных</button>
-    <a class="btn" id="csvApproved" href="#">CSV: одобренные</a>
-    <a class="btn primary" id="csvAll" href="#">CSV: все</a>
+<div class="app" id="app">
+  <aside>
+    <div class="brand"><img src="/assets/veleci.webp" alt="VELECI"><span>Registrations</span></div>
+    <nav class="evlist" id="evlist" aria-label="Events"></nav>
+    <select class="evselect" id="evselect" aria-label="Event"></select>
+  </aside>
+
+  <main>
+    <section id="view" hidden>
+      <div class="head">
+        <div>
+          <div class="cap" id="hCap"></div>
+          <h1 id="hTitle"></h1>
+          <div class="sub" id="hSub"></div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="copyApproved" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy approved emails</button>
+          <a class="btn" id="csvApproved" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>CSV: approved</a>
+          <a class="btn primary" id="csvAll" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>CSV: all</a>
+        </div>
+      </div>
+
+      <div class="tiles" id="tiles"></div>
+
+      <div class="tools">
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="q" placeholder="Name, organisation, email, country" aria-label="Search"></label>
+        <div class="bulk" id="bulk"><span id="bulkN"></span>
+          <button type="button" data-bulk="approved">Approve</button>
+          <button type="button" data-bulk="hold">On hold</button>
+          <button type="button" data-bulk="rejected">Reject</button>
+          <button type="button" data-bulk="clear">Clear selection</button>
+        </div>
+      </div>
+
+      <div class="list" id="list" role="table" aria-label="Registrations"></div>
+    </section>
+    <div class="empty" id="loading">Loading…</div>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Registration" aria-hidden="true">
+  <div class="dh">
+    <span class="cap" id="dPos"></span>
+    <div class="nav">
+      <button class="qb" type="button" id="dPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button class="qb" type="button" id="dNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button class="qb" type="button" id="dClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
   </div>
-</header>
-<main>
-  <div class="wrap">
-    <table>
-      <thead><tr><th>Дата</th><th>Участник</th><th>Контакт</th><th>Кто пригласил</th><th>Вопрос к спикерам</th><th>Статус</th><th>Заметка</th></tr></thead>
-      <tbody id="rows"><tr><td colspan="7" class="empty">Загрузка…</td></tr></tbody>
-    </table>
-  </div>
-</main>
-<div class="toast" id="toast" role="status"></div>
+  <div class="db" id="dBody"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const S={events:[],regs:[],event:'',filter:'all',q:''};
-const LABEL={new:'Новая',approved:'Одобрена',rejected:'Отказ',hold:'Под вопросом'};
+const S={events:[],regs:[],event:'',filter:'all',q:'',sel:new Set(),open:null,allPast:false};
+const LABEL={new:'New',approved:'Approved',hold:'On hold',rejected:'Rejected'};
+const TILE={all:'Total',new:'New',approved:'Approved',hold:'On hold',rejected:'Rejected'};
+const EVST={open:'Registration open',closed:'Registration closed',draft:'Draft'};
+const ICON={
+  approved:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  hold:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6v12M15 6v12"/></svg>',
+  rejected:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 7l10 10M17 7 7 17"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>'
+};
 const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TZ='Asia/Dubai';
+const fDate=iso=>new Date(iso+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const fShort=iso=>new Date(iso).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:TZ});
+const fFull=iso=>new Date(iso).toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:TZ}).replace(' at ',', ')+' Dubai time';
+const total=c=>c.new+c.approved+c.hold+c.rejected;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800);}
-function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-function fmt(iso){const d=new Date(iso);return d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'});}
-async function load(){
-  const r=await fetch('/api/admin/registrations'+(S.event?'?event='+encodeURIComponent(S.event):''));
-  if(!r.ok){$('rows').innerHTML='<tr><td colspan="7" class="empty">Нет доступа или ошибка загрузки.</td></tr>';return;}
-  const j=await r.json(); S.events=j.events; S.regs=j.registrations;
-  if(!$('ev').options.length){
-    $('ev').innerHTML=S.events.map(e=>`<option value="${esc(e.slug)}">${esc(e.title)} — ${esc(e.date)}</option>`).join('')+'<option value="">Все вебинары</option>';
-    S.event=S.events.length?S.events[S.events.length-1].slug:''; $('ev').value=S.event;
-    if(S.event) return load();
-  }
-  render();
+async function copyText(text,msg){
+  try{await navigator.clipboard.writeText(text);toast(msg);}
+  catch{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast(msg);}catch{toast('Could not copy');}t.remove();}
 }
+
+async function load(slug){
+  const r=await fetch('/api/admin/registrations'+(slug?'?event='+encodeURIComponent(slug):''));
+  if(!r.ok){$('loading').textContent='No access, or the data could not be loaded.';return false;}
+  const j=await r.json();S.events=j.events;S.regs=j.registrations;return true;
+}
+async function pick(slug){
+  S.event=slug;S.filter='all';S.q='';S.sel.clear();closeDrawer();$('q').value='';
+  try{history.replaceState(null,'','#'+slug);}catch{}
+  if(await load(slug)) render();
+}
+async function init(){
+  if(!await load('')) return;
+  if(!S.events.length){$('loading').textContent='You have no events to manage.';return;}
+  const want=decodeURIComponent(location.hash.slice(1));
+  const today=new Date().toISOString().slice(0,10);const def=S.events.find(e=>e.slug===want)||[...S.events].filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date))[0]||S.events[0];
+  await pick(def.slug);
+}
+
 function visible(){
-  const q=S.q.toLowerCase();
-  return S.regs.filter(r=>(S.filter==='all'||r.status===S.filter)&&(!q||[r.name,r.organisation,r.email,r.position,r.country].join(' ').toLowerCase().includes(q)));
+  const q=S.q.trim().toLowerCase();
+  return S.regs.filter(r=>(S.filter==='all'||r.status===S.filter)&&(!q||[r.name,r.organisation,r.email,r.position,r.country,r.invited_by,r.invited_by_detail].join(' ').toLowerCase().includes(q)));
 }
+function counts(){const c={new:0,approved:0,hold:0,rejected:0};S.regs.forEach(r=>{if(r.status in c)c[r.status]++;});return c;}
+
+function renderEvents(){
+  const cur=S.events.find(e=>e.slug===S.event);
+  if(cur) cur.counts=counts();
+  const today=new Date().toISOString().slice(0,10);
+  const card=e=>`<button class="ev" type="button" data-ev="${esc(e.slug)}" aria-current="${e.slug===S.event}">
+      <span class="d">${fDate(e.date)}</span>
+      <span class="t">${esc(e.title)}</span>
+      <span class="c"><span class="tag ${e.status==='open'?'open':''}">${e.status==='open'?'Open':e.status==='draft'?'Draft':'Closed'}</span><span class="tag">${esc((e.lang||'').toUpperCase())}</span>
+      <span class="num">${total(e.counts)} registrations</span>${e.counts.new?`<b class="num">${e.counts.new} new</b>`:''}</span>
+    </button>`;
+  const up=S.events.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
+  const past=S.events.filter(e=>e.date<today);
+  const PAST_MAX=5, showAll=S.allPast||past.slice(PAST_MAX).some(e=>e.slug===S.event);
+  const pastShown=showAll?past:past.slice(0,PAST_MAX);
+  $('evlist').innerHTML=
+    (up.length?`<div class="cap grp">Upcoming</div>${up.map(card).join('')}`:'')+
+    (past.length?`<div class="cap grp">Past</div>${pastShown.map(card).join('')}${past.length>pastShown.length?`<button class="more" type="button" data-more>Show ${past.length-pastShown.length} more</button>`:''}`:'');
+  const opt=e=>`<option value="${esc(e.slug)}"${e.slug===S.event?' selected':''}>${esc(e.title)} · ${fDate(e.date)}</option>`;
+  $('evselect').innerHTML=(up.length?`<optgroup label="Upcoming">${up.map(opt).join('')}</optgroup>`:'')+(past.length?`<optgroup label="Past">${past.map(opt).join('')}</optgroup>`:'');
+}
+
 function render(){
-  const c={all:S.regs.length,new:0,approved:0,hold:0,rejected:0}; S.regs.forEach(r=>c[r.status]++);
-  $('counts').innerHTML=[['all','Все'],['new','Новые'],['approved','Одобрены'],['hold','Под вопросом'],['rejected','Отказ']]
-    .map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${S.filter===k}">${l} ${c[k]}</button>`).join('');
-  const base='/api/admin/export.csv?'+(S.event?'event='+encodeURIComponent(S.event)+'&':'');
-  $('csvAll').href=base; $('csvApproved').href=base+'status=approved';
+  const e=S.events.find(x=>x.slug===S.event); if(!e) return;
+  $('loading').hidden=true;$('view').hidden=false;
+  renderEvents();
+  $('hCap').textContent=`${fDate(e.date)} · ${(e.lang||'').toUpperCase()}`;
+  $('hTitle').textContent=e.title;
+  const closes=e.closes_at?(e.status==='open'?'closes '+fFull(e.closes_at):''):'';
+  $('hSub').innerHTML=`<span>${EVST[e.status]||''}${closes?', '+esc(closes):''}</span><a href="/${encodeURIComponent(e.slug)}" target="_blank" rel="noopener">Event page ↗</a>`;
+  const base='/api/admin/export.csv?event='+encodeURIComponent(S.event);
+  $('csvAll').href=base;$('csvApproved').href=base+'&status=approved';
+
+  const c=counts();c.all=S.regs.length;
+  $('tiles').innerHTML=Object.keys(TILE).map(k=>`<button class="tile t-${k}" type="button" data-f="${k}" aria-pressed="${S.filter===k}"><span class="cap"><i></i>${TILE[k]}</span><div class="v num">${c[k]}</div></button>`).join('');
+  renderList();
+}
+
+function renderList(){
   const rows=visible();
-  if(!rows.length){$('rows').innerHTML='<tr><td colspan="7" class="empty">Заявок нет.</td></tr>';return;}
-  $('rows').innerHTML=rows.map(r=>`<tr data-id="${r.id}">
-    <td class="when">${fmt(r.created_at)}${S.event?'':'<div class="meta">'+esc(r.event)+'</div>'}</td>
-    <td><div class="name">${esc(r.name)}</div><div class="sub">${esc(r.position)}, ${esc(r.organisation)}</div><div class="meta">${esc(r.country)}</div></td>
-    <td><span class="sub">${esc(r.email)}</span></td>
-    <td>${esc(r.invited_by)}${r.invited_by_detail?'<div class="sub">'+esc(r.invited_by_detail)+'</div>':''}${r.src?'<div class="meta">метка: '+esc(r.src)+'</div>':''}${r.marketing_consent?'<div class="meta">✓ согласие на рассылку</div>':''}</td>
-    <td><div class="q">${esc(r.question||'—')}</div></td>
-    <td><span class="status s-${r.status}">${LABEL[r.status]}</span>
-      <div class="acts">${['approved','hold','rejected'].map(s=>`<button class="a-${s}${r.status===s?' on':''}" data-s="${s}">${LABEL[s]}</button>`).join('')}</div>
-      ${r.reviewed_by?'<div class="meta">'+esc(r.reviewed_by)+'</div>':''}</td>
-    <td><textarea class="note" rows="1" aria-label="Заметка">${esc(r.note||'')}</textarea></td>
-  </tr>`).join('');
+  for(const id of [...S.sel]) if(!S.regs.some(r=>r.id===id)) S.sel.delete(id);
+  const allSel=rows.length&&rows.every(r=>S.sel.has(r.id));
+  const hd=`<div class="row hd" role="row"><span class="c-cb"><input type="checkbox" id="selAll" aria-label="Select all" ${allSel?'checked':''}></span><span class="cap">Participant</span><span class="cap c-country">Country</span><span class="cap">Invited by</span><span class="cap c-date">Submitted</span><span class="cap" style="text-align:right">Status</span></div>`;
+  if(!rows.length){$('list').innerHTML=hd+`<div class="empty">${S.regs.length?'Nothing matches.':'No registrations yet.'}</div>`;updateBulk();return;}
+  $('list').innerHTML=hd+rows.map(r=>`<div class="row${S.sel.has(r.id)?' sel':''}${S.open===r.id?' active':''}" role="row" data-id="${r.id}">
+      <span class="c-cb"><input type="checkbox" aria-label="Select" ${S.sel.has(r.id)?'checked':''}></span>
+      <span class="cell who"><div class="n">${esc(r.name)}${r.question?'<span class="qmark" title="Has a question for the speakers">● question</span>':''}</div><div class="o">${esc([r.position,r.organisation].filter(Boolean).join(', '))}</div></span>
+      <span class="cell dim c-country">${esc(r.country)}</span>
+      <span class="cell dim c-inv">${esc(r.invited_by)}${r.invited_by_detail?' · '+esc(r.invited_by_detail):''}</span>
+      <span class="cell dim num c-date">${fShort(r.created_at)}</span>
+      <span class="c-st" style="display:flex;justify-content:flex-end;align-items:center;gap:10px">
+        <span class="quick">${['approved','hold','rejected'].map(s=>`<button type="button" class="qb a-${s}${r.status===s?' on':''}" data-s="${s}" aria-label="${LABEL[s]}" title="${LABEL[s]}">${ICON[s]}</button>`).join('')}</span>
+        <span class="pill s-${esc(r.status)} st-pill">${LABEL[r.status]||esc(r.status)}</span>
+      </span>
+    </div>`).join('');
+  updateBulk();
 }
-async function update(id,patch){
+function updateBulk(){const n=S.sel.size;$('bulk').classList.toggle('on',n>0);$('bulkN').textContent=n+' selected';}
+
+async function update(id,patch,quiet){
   const r=await fetch('/api/admin/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,...patch})});
-  if(!r.ok){toast('Не удалось сохранить');return;}
-  const j=await r.json(); const i=S.regs.findIndex(x=>x.id===id); if(i>=0) S.regs[i]=j.registration; render(); toast('Сохранено');
+  if(!r.ok){toast('Could not save');return false;}
+  const j=await r.json();const i=S.regs.findIndex(x=>x.id===id);if(i>=0)S.regs[i]=j.registration;
+  if(!quiet){render();if(S.open===id)renderDrawer();toast('Saved');}
+  return true;
 }
-$('ev').addEventListener('change',e=>{S.event=e.target.value;load();});
-$('q').addEventListener('input',e=>{S.q=e.target.value;render();});
-$('counts').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){S.filter=b.dataset.f;render();}});
-$('rows').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const id=+b.closest('tr').dataset.id;const cur=S.regs.find(x=>x.id===id);update(id,{status:cur.status===b.dataset.s?'new':b.dataset.s});});
-$('rows').addEventListener('change',e=>{if(e.target.classList.contains('note')){update(+e.target.closest('tr').dataset.id,{note:e.target.value});}});
-$('copy').addEventListener('click',async()=>{
-  const list=S.regs.filter(r=>r.status==='approved').map(r=>r.email);
-  if(!list.length){toast('Одобренных пока нет');return;}
-  const text=list.join(', ');
-  try{await navigator.clipboard.writeText(text);toast('Скопировано: '+list.length);}catch{prompt('Скопируйте адреса',text);}
+
+/* Drawer */
+function openDrawer(id){S.open=id;renderDrawer();document.body.classList.add('open');$('drawer').setAttribute('aria-hidden','false');renderList();}
+function closeDrawer(){if(S.open==null)return;S.open=null;document.body.classList.remove('open');$('drawer').setAttribute('aria-hidden','true');renderList();}
+function step(d){const rows=visible();const i=rows.findIndex(r=>r.id===S.open);const n=rows[i+d];if(n)openDrawer(n.id);}
+function renderDrawer(){
+  const r=S.regs.find(x=>x.id===S.open);if(!r){closeDrawer();return;}
+  const rows=visible();const i=rows.findIndex(x=>x.id===r.id);
+  $('dPos').textContent=i>=0?`Registration ${i+1} of ${rows.length}`:'Registration';
+  $('dPrev').disabled=i<=0;$('dNext').disabled=i<0||i>=rows.length-1;
+  $('dBody').innerHTML=`
+    <div><h2>${esc(r.name)}</h2><div class="role">${esc([r.position,r.organisation].filter(Boolean).join(', '))}</div></div>
+    <div class="seg" role="group" aria-label="Status">${['new','approved','hold','rejected'].map(s=>`<button type="button" class="k-${s}" data-ds="${s}" aria-pressed="${r.status===s}">${LABEL[s]}</button>`).join('')}</div>
+    <dl class="facts">
+      <dt>Email</dt><dd><button class="copy" type="button" data-copy="${esc(r.email)}">${esc(r.email)}${ICON.copy}</button></dd>
+      <dt>Country</dt><dd>${esc(r.country)||'—'}</dd>
+      <dt>Invited by</dt><dd>${esc(r.invited_by)}${r.invited_by_detail?'<div class="dim">'+esc(r.invited_by_detail)+'</div>':''}</dd>
+      ${r.src?`<dt>Link tag</dt><dd>${esc(r.src)}</dd>`:''}
+      <dt>Submitted</dt><dd>${fFull(r.created_at)}</dd>
+      <dt>Mailing list</dt><dd>${r.marketing_consent?'<span class="yes">Opted in</span>':'<span class="no">Not opted in</span>'}</dd>
+    </dl>
+    <div class="block"><span class="cap">Question for the speakers</span>${r.question?`<div class="quote">${esc(r.question)}</div>`:'<span class="dim">None</span>'}</div>
+    <div class="block"><span class="cap">Note</span><textarea id="dNote" placeholder="Visible to everyone with access to this event">${esc(r.note||'')}</textarea>
+      ${r.reviewed_by?`<span class="meta">Last changed by ${esc(r.reviewed_by)}, ${fFull(r.reviewed_at)}</span>`:''}</div>
+    <div class="block"><span class="cap">Consent given at registration</span>
+      <div class="meta">${esc(r.consent_text||'—')}</div>
+      ${r.marketing_consent&&r.marketing_consent_text?`<div class="meta">${esc(r.marketing_consent_text)}</div>`:''}</div>
+    <div class="keys"><kbd>A</kbd> approve · <kbd>H</kbd> hold · <kbd>R</kbd> reject · <kbd>←</kbd><kbd>→</kbd> previous / next · <kbd>Esc</kbd> close</div>`;
+}
+
+/* Events */
+$('evlist').addEventListener('click',e=>{if(e.target.closest('[data-more]')){S.allPast=true;renderEvents();return;}const b=e.target.closest('[data-ev]');if(b&&b.dataset.ev!==S.event)pick(b.dataset.ev);});
+$('evselect').addEventListener('change',e=>pick(e.target.value));
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){S.filter=b.dataset.f;S.sel.clear();render();}});
+$('q').addEventListener('input',e=>{S.q=e.target.value;renderList();});
+$('list').addEventListener('click',e=>{
+  if(e.target.id==='selAll'){const rows=visible();if(e.target.checked)rows.forEach(r=>S.sel.add(r.id));else rows.forEach(r=>S.sel.delete(r.id));renderList();return;}
+  const row=e.target.closest('.row[data-id]');if(!row)return;const id=+row.dataset.id;
+  if(e.target.matches('input[type=checkbox]')){e.target.checked?S.sel.add(id):S.sel.delete(id);renderList();return;}
+  if(e.target.closest('.c-cb'))return;
+  const q=e.target.closest('[data-s]');
+  if(q){const cur=S.regs.find(x=>x.id===id);update(id,{status:cur.status===q.dataset.s?'new':q.dataset.s});return;}
+  openDrawer(id);
 });
-load();
+$('bulk').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-bulk]');if(!b)return;
+  if(b.dataset.bulk==='clear'){S.sel.clear();renderList();return;}
+  const ids=[...S.sel];let ok=0;
+  for(const id of ids) if(await update(id,{status:b.dataset.bulk},true)) ok++;
+  S.sel.clear();render();if(S.open!=null)renderDrawer();
+  toast(`${LABEL[b.dataset.bulk]}: ${ok} of ${ids.length}`);
+});
+$('dBody').addEventListener('click',e=>{
+  const s=e.target.closest('[data-ds]');if(s){update(S.open,{status:s.dataset.ds});return;}
+  const c=e.target.closest('[data-copy]');if(c)copyText(c.dataset.copy,'Email copied');
+});
+$('dBody').addEventListener('change',e=>{if(e.target.id==='dNote')update(S.open,{note:e.target.value});});
+$('dPrev').addEventListener('click',()=>step(-1));
+$('dNext').addEventListener('click',()=>step(1));
+$('dClose').addEventListener('click',closeDrawer);
+$('scrim').addEventListener('click',closeDrawer);
+document.addEventListener('keydown',e=>{
+  if(S.open==null||e.target.matches('textarea,input')||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key.toLowerCase();
+  if(k==='escape')closeDrawer();
+  else if(k==='arrowright'||k==='j')step(1);
+  else if(k==='arrowleft'||k==='k')step(-1);
+  else if(k==='a'||k==='ф')update(S.open,{status:'approved'});
+  else if(k==='h'||k==='р')update(S.open,{status:'hold'});
+  else if(k==='r'||k==='к')update(S.open,{status:'rejected'});
+});
+$('copyApproved').addEventListener('click',()=>{
+  const list=S.regs.filter(r=>r.status==='approved').map(r=>r.email);
+  if(!list.length){toast('No approved registrations yet');return;}
+  copyText(list.join(', '),list.length+' addresses copied');
+});
+window.addEventListener('hashchange',()=>{const s=decodeURIComponent(location.hash.slice(1));if(s&&s!==S.event&&S.events.some(e=>e.slug===s))pick(s);});
+init();
 </script>
 </body>
 </html>
