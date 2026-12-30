@@ -40,7 +40,8 @@
     "audience": [
       "Family offices",
       "Private banks",
-      "Wealth managers"
+      "Wealth managers",
+      "Brokerages"
     ],
     "audience_plus": "and their clients",
     "cta_note": "Registration required. Once your place is confirmed, we will email you a personal Zoom link.",
@@ -160,7 +161,7 @@
   "invited_options": [
     "Enter.Wealth",
     "VELECI",
-    "Partner bank or broker",
+    "Partner bank or brokerage",
     "Other"
   ],
   "consent_text": "I agree to the {privacy}.",
