@@ -49,7 +49,7 @@ ${entities}
   <p>To process your registration, deliver the webinar and follow up with you afterwards. Where you have opted in, to send you invitations to future events and occasional updates.</p>
 
   <h2>Legal basis</h2>
-  <p>Your consent, which you may withdraw at any time.</p>
+  <p>Your consent, which you may withdraw at any time. We process your personal data in accordance with applicable data protection laws.</p>
 
   <h2>Sharing your personal data</h2>
   <p>We share your personal data only with service providers that help us run the webinar. We do not sell your personal data.</p>
@@ -64,7 +64,7 @@ ${entities}
   <p>Access to your personal data is limited to authorised personnel. We apply appropriate technical and organisational measures to protect it.</p>
 
   <h2>Your rights</h2>
-  <p>You may request access to, correction, deletion or restriction of your personal data, or a copy in a portable format, and withdraw your consent at any time, by contacting <a href="mailto:contact@veleci.com">contact@veleci.com</a>. You also have the right to lodge a complaint with a data protection authority.</p>
+  <p>Subject to applicable law, you may request access to, correction, deletion or restriction of your personal data, or a copy in a portable format, and withdraw your consent at any time, by contacting <a href="mailto:contact@veleci.com">contact@veleci.com</a>. You also have the right to lodge a complaint with a data protection authority.</p>
 
   <a class="back" href="/${esc(ev.slug)}">← Back to the webinar</a>
 </main>
