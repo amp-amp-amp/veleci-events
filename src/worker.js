@@ -143,12 +143,18 @@ function adminScope(email, env) {
 const inList = (n) => Array(n).fill("?").join(",");
 
 async function listRegs(url, env, scope) {
+  if (!scope.length) return json({ events: [], registrations: [] });
+  const { results: cnt } = await env.DB.prepare(`SELECT event, status, COUNT(*) AS n FROM registrations WHERE event IN (${inList(scope.length)}) GROUP BY event, status`).bind(...scope).all();
+  const events = scope.map((slug) => {
+    const e = EVENTS[slug];
+    const counts = { new: 0, approved: 0, hold: 0, rejected: 0 };
+    for (const c of cnt) if (c.event === slug && c.status in counts) counts[c.status] = c.n;
+    return { slug, title: e.title, date: e.date, closes_at: e.closes_at, status: e.status, lang: e.lang, counts };
+  }).sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const ev = url.searchParams.get("event");
-  const slugs = ev ? scope.filter((s) => s === ev) : scope;
-  if (!slugs.length) return json({ events: [], registrations: [] });
-  const { results } = await env.DB.prepare(`SELECT * FROM registrations WHERE event IN (${inList(slugs.length)}) ORDER BY created_at DESC`).bind(...slugs).all();
+  if (!ev || !scope.includes(ev)) return json({ events, registrations: [] });
+  const { results } = await env.DB.prepare("SELECT * FROM registrations WHERE event = ? ORDER BY created_at DESC").bind(ev).all();
   for (const r of results) delete r.ip_hash;
-  const events = scope.map((slug) => ({ slug, title: EVENTS[slug].title, date: EVENTS[slug].date, closes_at: EVENTS[slug].closes_at }));
   return json({ events, registrations: results });
 }
 
