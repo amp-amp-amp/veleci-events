@@ -77,10 +77,10 @@ ${css}</style>
       <div class="kicker">${esc(t.kicker)}</div>
       <h1><span class="l1">${esc(t.title_lines[0])}</span><span class="l2">${esc(t.title_lines[1])} <span class="sub">${t.subtitle.map((s) => `<span>${esc(s)}</span>`).join("")}</span></span></h1>
     </div>
-    <dl class="when">
-      <div><dt class="sr">${ui.sr.date}</dt><dd>${nb(t.date_short)}</dd></div>
-      <div><dt class="sr">${ui.sr.time}</dt>${t.times ? `<dd class="zones">${t.times.map(([h, city]) => `<span class="z"><b>${esc(h)}</b> ${esc(city)}</span>`).join("")}</dd>` : `<dd>${esc(t.time)}${t.tz_label ? ` <span>(${esc(t.tz_label)})</span>` : ""}</dd>`}</div>
-      <div><dt class="sr">${ui.sr.format}</dt><dd>${esc(t.format)}</dd></div>
+    <dl class="when${t.times ? " stacked" : ""}">
+      <div><dt class="sr">${ui.sr.date}</dt>${t.date_lines ? `<dd class="pair"><span class="big">${esc(t.date_lines[0])}</span><span class="cap">${esc(t.date_lines[1])}</span></dd>` : `<dd>${nb(t.date_short)}</dd>`}</div>
+      <div><dt class="sr">${ui.sr.time}</dt>${t.times ? `<dd class="zones">${t.times.map(([h, city]) => `<span class="z"><b>${esc(h)}</b><i>${esc(city)}</i></span>`).join("")}</dd>` : `<dd>${esc(t.time)}${t.tz_label ? ` <span>(${esc(t.tz_label)})</span>` : ""}</dd>`}</div>
+      <div><dt class="sr">${ui.sr.format}</dt>${t.format_lines ? `<dd class="pair"><span class="big">${esc(t.format_lines[0])}</span><span class="cap">${esc(t.format_lines[1])}</span></dd>` : `<dd>${esc(t.format)}</dd>`}</div>
     </dl>
     <div class="audience">
       <div class="alabel">${ui.audience}</div>

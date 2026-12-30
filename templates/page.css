@@ -184,6 +184,16 @@ footer .orgs{display:grid;gap:14px 40px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-.when dd.zones{display:grid;gap:2px;font-size:.62em;line-height:1.25;white-space:nowrap}
-.when dd.zones .z{color:var(--muted)}
-.when dd.zones b{font-weight:400;color:var(--fg);display:inline-block;min-width:6.6em}
+
+/* Stacked date / time zones / format block */
+.when.stacked{align-items:stretch;gap:18px 0}
+.when.stacked div{align-items:stretch}
+.when.stacked div+div::before{height:auto;align-self:stretch}
+.when.stacked dd{display:flex;flex-direction:column;justify-content:center}
+.when.stacked .pair .big{font-size:1.35em;line-height:1;color:var(--fg)}
+.when.stacked .pair .cap{font-size:max(.4em,11px);color:var(--muted);margin-top:12px;letter-spacing:.24em;text-transform:uppercase}
+.when.stacked dd.zones{display:grid;grid-template-columns:auto auto;column-gap:18px;row-gap:6px;font-size:max(.72em,15px);line-height:1.25;align-content:center}
+.when.stacked dd.zones .z{display:contents}
+.when.stacked dd.zones b{font-weight:400;color:var(--fg)}
+.when.stacked dd.zones i{font-style:normal;color:var(--muted)}
+@media (max-width:640px){.when.stacked{flex-direction:column;gap:18px}.when.stacked div+div::before{display:none}}
