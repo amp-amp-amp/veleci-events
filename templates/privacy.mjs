@@ -58,7 +58,7 @@ ${entities}
     <li>To review your registration and send you the Zoom link and practical details.</li>
     <li>To prepare the webinar, including any question you send.</li>
     <li>To follow up after the webinar with materials and answers.</li>
-    <li>If you ticked the box for it, to invite you to future webinars and send occasional updates from ${esc(brandList)}. Every such email has an unsubscribe link.</li>
+    <li>If you ticked the box for it, to invite you to future events and send occasional updates from ${esc(brandList)}. Every such email has an unsubscribe link.</li>
   </ul>
   <p>We do not sell your data.</p>
 
