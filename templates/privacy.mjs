@@ -36,26 +36,35 @@ ${css}
   <h1>Privacy notice</h1>
   <p class="meta">${esc(ev.title)}, ${esc(ev.texts.when_full)}${updated ? ` · Last updated ${esc(updated)}` : ""}</p>
 
-  <h2>Who we are</h2>
-  <p>This webinar is organised by ${esc(brandList)}:</p>
+  <h2>Data controllers</h2>
+  <p>This webinar is organised by ${esc(brandList)}, who are jointly responsible for your personal data:</p>
   <ul>
 ${entities}
   </ul>
 
-  <h2>What we collect and why</h2>
-  <p>The details you enter in the form and a record of your consent. We use them to manage your registration, run the webinar and follow up afterwards. If you ticked the box, we also send you invitations to future events and occasional updates. We do not sell your data.</p>
+  <h2>Personal data we collect</h2>
+  <p>The information you provide in the registration form and a record of your consent.</p>
 
-  <h2>Who receives it</h2>
-  <p>The organisers and the services we use to run the webinar: Cloudflare (website and bot protection), Zoom (the webinar) and Attio (contact management). Your data may be processed outside your country, including in the EU and the UAE.</p>
+  <h2>How we use your personal data</h2>
+  <p>To process your registration, deliver the webinar and follow up with you afterwards. Where you have opted in, to send you invitations to future events and occasional updates.</p>
 
-  <h2>Security</h2>
-  <p>Access to your data is limited to authorised staff of the organisers. We use appropriate technical and organisational measures to keep it secure.</p>
+  <h2>Legal basis</h2>
+  <p>Your consent, which you may withdraw at any time.</p>
 
-  <h2>How long we keep it</h2>
-  <p>We delete your details 12 months after the webinar. If you asked for invitations and updates, we keep your name and email until you unsubscribe.</p>
+  <h2>Sharing your personal data</h2>
+  <p>We share your personal data only with service providers that help us run the webinar, such as Cloudflare, Zoom and Attio. We do not sell your personal data.</p>
+
+  <h2>International transfers</h2>
+  <p>Your personal data may be processed outside your country of residence, including in the EU and the UAE, with appropriate safeguards in place.</p>
+
+  <h2>Data retention</h2>
+  <p>We retain your personal data for 12 months after the webinar. Where you have opted in to receive updates, we retain your contact details until you unsubscribe.</p>
+
+  <h2>Data security</h2>
+  <p>Access to your personal data is limited to authorised personnel. We apply appropriate technical and organisational measures to protect it.</p>
 
   <h2>Your rights</h2>
-  <p>We process your data with your consent, which you can withdraw at any time. To see, correct or delete your data, write to <a href="mailto:contact@veleci.com">contact@veleci.com</a>. You can also complain to the data protection authority where you live.</p>
+  <p>You may request access to, correction or deletion of your personal data, or withdraw your consent, by contacting <a href="mailto:contact@veleci.com">contact@veleci.com</a>. You also have the right to lodge a complaint with a data protection authority.</p>
 
   <a class="back" href="/${esc(ev.slug)}">← Back to the webinar</a>
 </main>
