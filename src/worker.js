@@ -24,7 +24,7 @@ const MSG = {
     bad: "Invalid request.", notFound: "Webinar not found.", closed: "Registration for this webinar is closed.",
     required: "Please complete all required fields.", email: "Please check the email address.", invited: "Please select who invited you.",
     consent: "Your consent to data processing is required.", robot: "We could not confirm that you are not a robot. Please refresh the page and try again.",
-    tooMany: "Too many applications from this address. Please try again later.", save: "The application could not be saved. Please try again."
+    tooMany: "Too many registrations from this address. Please try again later.", save: "Your registration could not be saved. Please try again."
   }
 };
 const msg = (lang, key) => (MSG[lang] || MSG.en)[key];

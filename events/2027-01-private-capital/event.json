@@ -17,131 +17,131 @@
   },
   "meta": {
     "site_name": "VELECI × Enter",
-    "description": "Closed webinar by VELECI and Enter.Wealth. Wednesday, 20 January 2027, 12:00–13:30 (Dubai), online. Ownership structure, digital security and dispute resolution. Attendance by registration only.",
-    "og_title": "Protecting Private Capital: closed webinar by VELECI × Enter",
+    "description": "A webinar by VELECI and Enter.Wealth on wealth structuring, cyber security and dispute resolution. Wednesday, 20 January 2027, 12:00–13:30 Dubai time, online. Registration required.",
+    "og_title": "Protecting Private Capital | VELECI × Enter.Wealth webinar",
     "og_image": null,
-    "og_image_alt": "Closed webinar Protecting Private Capital, 20 January 2027"
+    "og_image_alt": "Webinar: Protecting Private Capital, 20 January 2027"
   },
   "texts": {
-    "kicker": "Closed webinar",
+    "kicker": "Webinar",
     "title_lines": [
       "Protecting",
       "Private Capital"
     ],
     "subtitle": [
-      "Ownership structure",
-      "Digital security",
+      "Wealth structuring",
+      "Cyber security",
       "Dispute resolution"
     ],
     "date_short": "Wednesday, 20 January",
     "time": "12:00–13:30",
     "tz_label": "Dubai",
-    "format": "Online, Zoom",
+    "format": "Online via Zoom",
     "audience": [
       "Family offices",
       "Private bankers",
       "Wealth managers",
-      "Securities brokers"
+      "Brokers"
     ],
     "audience_plus": "and their clients",
-    "cta_note": "Attendance is by registration only. We will email you an invitation with the Zoom link by 19 January.",
+    "cta_note": "Registration required. Once your place is confirmed, we will email you a personal Zoom link.",
     "themes": {
-      "lead": "An international family's wealth is at risk when several threats come together:",
+      "lead": "International family wealth is most exposed when several risks come together:",
       "items": [
-        "ownership and succession have not been thought through;",
-        "taxes and currency restrictions get in the way;",
-        "a counterparty hides its connections and risks;",
-        "hackers target the family office."
+        "ownership and succession that were never properly planned",
+        "tax exposure and currency controls",
+        "counterparties who conceal their connections and risks",
+        "cyber attacks on the family office"
       ],
       "aside": [
-        "We will look at how to close these risks in advance, and what to do if a problem has already happened.",
-        "We will finish with questions from participants."
+        "We will look at how to deal with these risks before they materialise, and what to do once something has already gone wrong.",
+        "The session closes with questions from participants."
       ]
     },
-    "apply_intro": "This is a closed webinar. We will review your application and email you an invitation with the Zoom link by 19 January.",
+    "apply_intro": "We review every registration. Once yours is confirmed, we will email you a personal Zoom link.",
     "when_full": "Wednesday, 20 January 2027, 12:00–13:30 (Dubai)",
-    "where": "Zoom, link in the invitation",
+    "where": "Zoom, link sent by email",
     "language": "English",
-    "privacy_note": "Your data is stored on Cloudflare servers in Western Europe, is accessible only to the organisers and is deleted 12 months after the webinar. We send the webinar link by email; you join through Zoom. You can ask us for access to your data, to correct or delete it, or withdraw your consent by writing to contact@veleci.com.",
-    "done_text": "Thank you. We will review your application and email the invitation with the Zoom link to {email} by 19 January."
+    "privacy_note": "Your data is stored on Cloudflare servers in Western Europe, is accessible only to the organisers and is deleted 12 months after the webinar. The webinar link is sent by email and you join via Zoom. To access, correct or delete your data, or to withdraw your consent, write to contact@veleci.com.",
+    "done_text": "Thank you. Once your registration is confirmed, we will send your Zoom link to {email}."
   },
   "speakers": [
     {
       "name": "Sergey Pevnitskiy",
-      "bio": "Managing Director, Enter CSP (DIFC, Dubai). Advocate with a PhD in law. More than 20 years in legal practice, over 15 of them with family offices and private capital: he has run a family office and was managing partner of a Moscow law firm. Band 1, Private Wealth, Kommersant ranking 2026."
+      "bio": "Managing Director of Enter CSP (DIFC, Dubai). A qualified advocate with a PhD in law and over 20 years of practice, more than 15 of them advising family offices and private wealth. He has run a family office and was managing partner of a Moscow law firm. Ranked Band 1 for Private Wealth by Kommersant (2026)."
     },
     {
       "name": "Alexander Pisemskiy",
-      "bio": "Founder of VELECI. International expert in cyber security and digital forensics. More than 20 years of practice on both sides of the deal: founder of technology companies, partner in an investment group, adviser to banks, funds and family offices. Certified GIAC GCFA, CISM and CISA."
+      "bio": "Founder of VELECI and an international expert in cyber security and digital forensics. Over 20 years on both sides of the table: founder of technology companies, partner in an investment group and adviser to banks, funds and family offices. GIAC GCFA, CISM and CISA certified."
     },
     {
       "name": "Nikolai Smetanin",
-      "bio": "Partner at VELECI, head of corporate investigations. Expert in fraud investigations and asset tracing. More than 15 years of practice in Europe, the Middle East, the CIS, Asia and the US: investigations into asset stripping, asset tracing in offshore jurisdictions, and support in international litigation and arbitration."
+      "bio": "Partner at VELECI, leading its corporate investigations practice. A specialist in fraud investigations and asset tracing with over 15 years of experience across Europe, the Middle East, the CIS, Asia and the US: asset misappropriation cases, tracing assets through offshore jurisdictions, and support in international litigation and arbitration."
     }
   ],
   "organisers": [
     {
       "name": "VELECI",
       "url": "https://veleci.com",
-      "text": "Helps funds, family offices and their portfolio companies keep their business resilient by identifying and managing cyber security, fraud and compliance risk, from protecting investors' own data and vetting deals to investigations."
+      "text": "Helps funds, family offices and their portfolio companies stay resilient by identifying and managing cyber security, fraud and compliance risk, from protecting investors' own data and vetting transactions to investigations."
     },
     {
       "name": "Enter.Wealth",
       "url": "https://wealth.enter.global",
-      "text": "Structures and supports private capital in the UAE: private foundations, family offices and asset holding companies, family governance and succession planning. Works with high-net-worth families, founders and family offices."
+      "text": "Structures and administers private wealth in the UAE: private foundations, family offices and holding companies, family governance and succession planning. Works with high-net-worth families, business founders and family offices."
     }
   ],
   "programme": [
     {
       "label": "Part I",
-      "title": "Protecting capital in advance",
+      "title": "Protecting capital before problems arise",
       "items": [
         {
           "n": "01",
-          "title": "The main mistake",
-          "desc": "Structuring starts too late",
+          "title": "The most common mistake",
+          "desc": "Structuring too late",
           "who": "Sergey Pevnitskiy"
         },
         {
           "n": "02",
           "title": "DIFC foundations, holding companies and SPVs",
-          "desc": "How to allocate ownership, management and control",
+          "desc": "Allocating ownership, management and control",
           "who": "Sergey Pevnitskiy"
         },
         {
           "n": "03",
           "title": "People, counterparties and investments",
-          "desc": "Vetting partners and deals before money moves: what conventional due diligence misses",
+          "desc": "Vetting partners and deals before the money moves: what standard due diligence misses",
           "who": "Nikolai Smetanin"
         },
         {
           "n": "04",
           "title": "Succession planning",
-          "desc": "When a family and its assets span several countries",
+          "desc": "When the family and its assets span several countries",
           "who": "Sergey Pevnitskiy"
         },
         {
           "n": "05",
-          "title": "Tax and currency risks",
-          "desc": "Residency, contributing assets, distributions to family members",
+          "title": "Tax and currency risk",
+          "desc": "Tax residency, contributing assets, distributions to family members",
           "who": "Sergey Pevnitskiy"
         },
         {
           "n": "06",
           "title": "Capital as a target",
-          "desc": "Cyber resilience for family offices, funds and wealth managers: protecting confidential information and money from modern attacks",
+          "desc": "Cyber resilience for family offices, funds and wealth managers: protecting confidential information and money from today's attacks",
           "who": "Alexander Pisemskiy"
         }
       ]
     },
     {
       "label": "Part II",
-      "title": "When a problem has already arisen",
+      "title": "When something has already gone wrong",
       "items": [
         {
           "n": "07",
-          "title": "Investigation",
-          "desc": "Establishing the facts and who was involved, and securing evidence for international disputes and asset recovery",
+          "title": "Investigations",
+          "desc": "Establishing the facts and who was involved, and securing evidence for cross-border disputes and asset recovery",
           "who": [
             "Nikolai Smetanin",
             "Alexander Pisemskiy"
@@ -150,13 +150,13 @@
         {
           "n": "08",
           "title": "Asset tracing",
-          "desc": "Related companies, nominee owners and prospects of enforcement, including in the UAE",
+          "desc": "Related companies, nominee owners and prospects for enforcement, including in the UAE",
           "who": "Nikolai Smetanin"
         },
         {
           "n": "09",
-          "title": "Dispute resolution in the UAE",
-          "desc": "Court or arbitration, interim measures, enforcing a judgment",
+          "title": "Resolving disputes in the UAE",
+          "desc": "Courts or arbitration, interim relief and enforcing judgments",
           "who": "Sergey Pevnitskiy"
         }
       ]
@@ -168,10 +168,10 @@
     "Partner bank or broker",
     "Other"
   ],
-  "consent_text": "I consent to Vertex Consulting LLC (VELECI) and 3XE Accounting Solutions – FZCO (Enter.Wealth) processing the personal data I have provided, including storing and processing it outside my country of residence, in order to review my application, organise the webinar and contact me afterwards about it.",
+  "consent_text": "I consent to Vertex Consulting LLC (VELECI) and 3XE Accounting Solutions – FZCO (Enter.Wealth) processing my personal data, including storing and processing it outside my country of residence, to review my registration, organise the webinar and contact me about it afterwards.",
   "marketing_consent_text": "I would like to receive invitations to future events and occasional updates from VELECI and Enter.Wealth. I can unsubscribe at any time using the link in any email.",
   "legal": {
-    "disclaimer": "The webinar materials are for information only and do not constitute legal, tax or investment advice.",
+    "disclaimer": "The webinar is for information only and does not constitute legal, tax or investment advice.",
     "entities": [
       {
         "name": "Vertex Consulting LLC (VELECI)",
