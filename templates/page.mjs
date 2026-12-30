@@ -21,7 +21,7 @@ export function renderPage(ev, css, { turnstileSitekey, siteUrl }) {
     <div class="part p${i + 1}">
       <h3><b>${esc(part.label)}</b>${esc(part.title)}</h3>
       <ol>
-${part.items.map((it) => `        <li><span class="n">${esc(it.n)}</span><span><span class="t">${esc(it.title)}</span><span class="d">${esc(it.desc)}</span></span><span class="who">${[].concat(it.who).map(esc).join(",<br>")}</span></li>`).join("\n")}
+${part.items.map((it) => `        <li><span class="n">${esc(it.n)}</span><span><span class="t">${esc(it.title)}</span>${it.desc ? `<span class="d">${esc(it.desc)}</span>` : ""}</span><span class="who">${[].concat(it.who).map(esc).join(",<br>")}</span></li>`).join("\n")}
       </ol>
     </div>`).join("");
 
