@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Заявки на вебинары</title>
+<style>
+:root{--bg:#0b0b0d;--panel:#131317;--fg:#f1efea;--muted:#9d9ca5;--line:#26262c;--blue:#4a74ff;
+  --new:#9aa4ff;--ok:#5fcf8f;--no:#ff8a7a;--hold:#f2b45a;color-scheme:dark;
+  --f:"Roboto","Helvetica Neue",Arial,sans-serif;--fc:"Roboto Condensed","Arial Narrow",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 14px/1.45 var(--f)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:14px max(16px,env(safe-area-inset-right))}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;max-width:1400px;margin:0 auto}
+h1{font:500 18px/1 var(--fc);letter-spacing:.04em;text-transform:uppercase;margin:0 12px 0 0}
+select,input[type=search]{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
+input[type=search]{min-width:220px}
+.btn{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:#3b3b44}
+.btn.primary{background:var(--blue);border-color:var(--blue)}
+.spacer{flex:1}
+.counts{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;background:transparent;color:var(--fg);font:inherit;font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+main{max-width:1400px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 60px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:1050px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:500 11px/1.2 var(--fc);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--panel);position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td.when{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+.name{font-weight:500}
+.sub{color:var(--muted)}
+.q{max-width:280px;white-space:pre-wrap;color:var(--muted)}
+.status{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;border:1px solid currentColor}
+.s-new{color:var(--new)}.s-approved{color:var(--ok)}.s-rejected{color:var(--no)}.s-hold{color:var(--hold)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.acts button{font-size:12px;padding:4px 9px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.acts button.on{border-color:currentColor}
+.acts .a-approved.on{color:var(--ok)}.acts .a-rejected.on{color:var(--no)}.acts .a-hold.on{color:var(--hold)}
+textarea.note{width:100%;min-width:180px;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit;font-size:13px;resize:vertical;min-height:34px}
+.meta{font-size:12px;color:var(--muted);margin-top:4px}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.toast{position:fixed;right:16px;bottom:16px;background:var(--fg);color:var(--bg);padding:10px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>Заявки</h1>
+    <select id="ev" aria-label="Вебинар"></select>
+    <div class="counts" id="counts"></div>
+    <input type="search" id="q" placeholder="Поиск: имя, организация, email">
+    <span class="spacer"></span>
+    <button class="btn" id="copy">Скопировать email одобренных</button>
+    <a class="btn" id="csvApproved" href="#">CSV: одобренные</a>
+    <a class="btn primary" id="csvAll" href="#">CSV: все</a>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <table>
+      <thead><tr><th>Дата</th><th>Участник</th><th>Контакт</th><th>Кто пригласил</th><th>Вопрос к спикерам</th><th>Статус</th><th>Заметка</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="7" class="empty">Загрузка…</td></tr></tbody>
+    </table>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const S={events:[],regs:[],event:'',filter:'all',q:''};
+const LABEL={new:'Новая',approved:'Одобрена',rejected:'Отказ',hold:'Под вопросом'};
+const $=id=>document.getElementById(id);
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800);}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function fmt(iso){const d=new Date(iso);return d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'});}
+async function load(){
+  const r=await fetch('/api/admin/registrations'+(S.event?'?event='+encodeURIComponent(S.event):''));
+  if(!r.ok){$('rows').innerHTML='<tr><td colspan="7" class="empty">Нет доступа или ошибка загрузки.</td></tr>';return;}
+  const j=await r.json(); S.events=j.events; S.regs=j.registrations;
+  if(!$('ev').options.length){
+    $('ev').innerHTML=S.events.map(e=>`<option value="${esc(e.slug)}">${esc(e.title)} — ${esc(e.date)}</option>`).join('')+'<option value="">Все вебинары</option>';
+    S.event=S.events.length?S.events[S.events.length-1].slug:''; $('ev').value=S.event;
+    if(S.event) return load();
+  }
+  render();
+}
+function visible(){
+  const q=S.q.toLowerCase();
+  return S.regs.filter(r=>(S.filter==='all'||r.status===S.filter)&&(!q||[r.name,r.organisation,r.email,r.position,r.country].join(' ').toLowerCase().includes(q)));
+}
+function render(){
+  const c={all:S.regs.length,new:0,approved:0,hold:0,rejected:0}; S.regs.forEach(r=>c[r.status]++);
+  $('counts').innerHTML=[['all','Все'],['new','Новые'],['approved','Одобрены'],['hold','Под вопросом'],['rejected','Отказ']]
+    .map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${S.filter===k}">${l} ${c[k]}</button>`).join('');
+  const base='/api/admin/export.csv?'+(S.event?'event='+encodeURIComponent(S.event)+'&':'');
+  $('csvAll').href=base; $('csvApproved').href=base+'status=approved';
+  const rows=visible();
+  if(!rows.length){$('rows').innerHTML='<tr><td colspan="7" class="empty">Заявок нет.</td></tr>';return;}
+  $('rows').innerHTML=rows.map(r=>`<tr data-id="${r.id}">
+    <td class="when">${fmt(r.created_at)}${S.event?'':'<div class="meta">'+esc(r.event)+'</div>'}</td>
+    <td><div class="name">${esc(r.name)}</div><div class="sub">${esc(r.position)}, ${esc(r.organisation)}</div><div class="meta">${esc(r.country)}</div></td>
+    <td><span class="sub">${esc(r.email)}</span></td>
+    <td>${esc(r.invited_by)}${r.invited_by_detail?'<div class="sub">'+esc(r.invited_by_detail)+'</div>':''}${r.src?'<div class="meta">метка: '+esc(r.src)+'</div>':''}</td>
+    <td><div class="q">${esc(r.question||'—')}</div></td>
+    <td><span class="status s-${r.status}">${LABEL[r.status]}</span>
+      <div class="acts">${['approved','hold','rejected'].map(s=>`<button class="a-${s}${r.status===s?' on':''}" data-s="${s}">${LABEL[s]}</button>`).join('')}</div>
+      ${r.reviewed_by?'<div class="meta">'+esc(r.reviewed_by)+'</div>':''}</td>
+    <td><textarea class="note" rows="1" aria-label="Заметка">${esc(r.note||'')}</textarea></td>
+  </tr>`).join('');
+}
+async function update(id,patch){
+  const r=await fetch('/api/admin/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,...patch})});
+  if(!r.ok){toast('Не удалось сохранить');return;}
+  const j=await r.json(); const i=S.regs.findIndex(x=>x.id===id); if(i>=0) S.regs[i]=j.registration; render(); toast('Сохранено');
+}
+$('ev').addEventListener('change',e=>{S.event=e.target.value;load();});
+$('q').addEventListener('input',e=>{S.q=e.target.value;render();});
+$('counts').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){S.filter=b.dataset.f;render();}});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const id=+b.closest('tr').dataset.id;const cur=S.regs.find(x=>x.id===id);update(id,{status:cur.status===b.dataset.s?'new':b.dataset.s});});
+$('rows').addEventListener('change',e=>{if(e.target.classList.contains('note')){update(+e.target.closest('tr').dataset.id,{note:e.target.value});}});
+$('copy').addEventListener('click',async()=>{
+  const list=S.regs.filter(r=>r.status==='approved').map(r=>r.email);
+  if(!list.length){toast('Одобренных пока нет');return;}
+  const text=list.join(', ');
+  try{await navigator.clipboard.writeText(text);toast('Скопировано: '+list.length);}catch{prompt('Скопируйте адреса',text);}
+});
+load();
+</script>
+</body>
+</html>
