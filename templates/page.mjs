@@ -79,7 +79,7 @@ ${css}</style>
     </div>
     <dl class="when">
       <div><dt class="sr">${ui.sr.date}</dt><dd>${nb(t.date_short)}</dd></div>
-      <div><dt class="sr">${ui.sr.time}</dt><dd>${esc(t.time)} <span>(${esc(t.tz_label)})</span></dd></div>
+      <div><dt class="sr">${ui.sr.time}</dt>${t.times ? `<dd class="zones">${t.times.map(([h, city]) => `<span class="z"><b>${esc(h)}</b> ${esc(city)}</span>`).join("")}</dd>` : `<dd>${esc(t.time)}${t.tz_label ? ` <span>(${esc(t.tz_label)})</span>` : ""}</dd>`}</div>
       <div><dt class="sr">${ui.sr.format}</dt><dd>${esc(t.format)}</dd></div>
     </dl>
     <div class="audience">
@@ -141,7 +141,7 @@ ${ev.organisers.map((o) => `      <article class="org">
       <h2 id="t-apply">${ui.sections.apply}</h2>
       <p>${esc(t.apply_intro)}</p>
       <dl>
-        <div><dt>${ui.facts.when}</dt><dd>${esc(t.when_full)}</dd></div>
+        <div><dt>${ui.facts.when}</dt><dd>${esc(t.when_full).replace(/\n/g, "<br>")}</dd></div>
         <div><dt>${ui.facts.where}</dt><dd>${esc(t.where)}</dd></div>
         <div><dt>${ui.facts.language}</dt><dd>${esc(t.language)}</dd></div>
       </dl>

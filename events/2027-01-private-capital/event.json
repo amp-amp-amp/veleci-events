@@ -4,7 +4,7 @@
   "lang": "en",
   "title": "Protecting Private Capital",
   "date": "2027-01-20",
-  "closes_at": "2027-01-20T09:30:00Z",
+  "closes_at": "2027-01-20T11:30:00Z",
   "partner": "Enter.Wealth",
   "admins": [
     "pevnitskiy@corp.enter.global"
@@ -17,7 +17,7 @@
   },
   "meta": {
     "site_name": "VELECI × Enter",
-    "description": "A webinar by VELECI and Enter.Wealth on wealth structuring, cyber security and dispute resolution. Wednesday, 20 January 2027, 12:00–13:30 Dubai time, online. Registration required.",
+    "description": "A webinar by VELECI and Enter.Wealth on wealth structuring, cyber security and dispute resolution. Wednesday, 20 January 2027: 10:00 London, 11:00 Zurich, 14:00 Dubai, 18:00 Singapore. Online, registration required.",
     "og_title": "Protecting Private Capital | VELECI × Enter.Wealth webinar",
     "og_image": null,
     "og_image_alt": "Webinar: Protecting Private Capital, 20 January 2027"
@@ -34,8 +34,8 @@
       "Dispute resolution"
     ],
     "date_short": "Wednesday, 20 January",
-    "time": "12:00–13:30",
-    "tz_label": "Dubai",
+    "time": "",
+    "tz_label": "",
     "format": "Online via Zoom",
     "audience": [
       "Family offices",
@@ -59,10 +59,28 @@
       ]
     },
     "apply_intro": "We review every registration. Once yours is confirmed, we will email you a personal Zoom link.",
-    "when_full": "Wednesday, 20 January 2027, 12:00–13:30 (Dubai)",
+    "when_full": "Wednesday, 20 January 2027\n10:00 London · 11:00 Zurich · 14:00 Dubai · 18:00 Singapore (90 min)",
     "where": "Zoom, link sent by email",
     "language": "English",
-    "done_text": "Thank you. Once your registration is confirmed, we will send your Zoom link to {email}."
+    "done_text": "Thank you. Once your registration is confirmed, we will send your Zoom link to {email}.",
+    "times": [
+      [
+        "10:00–11:30",
+        "London"
+      ],
+      [
+        "11:00–12:30",
+        "Zurich"
+      ],
+      [
+        "14:00–15:30",
+        "Dubai"
+      ],
+      [
+        "18:00–19:30",
+        "Singapore"
+      ]
+    ]
   },
   "speakers": [
     {

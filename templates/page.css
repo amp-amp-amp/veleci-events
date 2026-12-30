@@ -183,3 +183,7 @@ footer .orgs{display:grid;gap:14px 40px}
   .masthead{padding-block:32px 0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.when dd.zones{display:grid;gap:2px;font-size:.62em;line-height:1.25;white-space:nowrap}
+.when dd.zones .z{color:var(--muted)}
+.when dd.zones b{font-weight:400;color:var(--fg);display:inline-block;min-width:6.6em}

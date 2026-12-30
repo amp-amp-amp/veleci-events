@@ -34,7 +34,7 @@ ${css}
 <div class="page">
 <main class="wrap notice">
   <h1>Privacy notice</h1>
-  <p class="meta">${esc(ev.title)}, ${esc(ev.texts.when_full)}${updated ? ` · Last updated ${esc(updated)}` : ""}</p>
+  <p class="meta">${esc(ev.title)}, ${esc(ev.texts.when_full.split("\n")[0])}${updated ? ` · Last updated ${esc(updated)}` : ""}</p>
 
   <h2>Data controllers</h2>
   <p>This webinar is organised by ${esc(brandList)}, who are jointly responsible for your personal data:</p>
