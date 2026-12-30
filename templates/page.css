@@ -190,8 +190,7 @@ footer .orgs{display:grid;gap:14px 40px}
 .when.stacked div{align-items:stretch}
 .when.stacked div+div::before{height:auto;align-self:stretch}
 .when.stacked dd{display:flex;flex-direction:column;justify-content:center}
-.when.stacked .pair .big{font-size:1.35em;line-height:1;color:var(--fg)}
-.when.stacked .pair .cap{font-size:max(.4em,11px);color:var(--muted);margin-top:12px;letter-spacing:.24em;text-transform:uppercase}
+.when.stacked .pair span{font-size:1.25em;line-height:1.15;color:var(--fg)}
 .when.stacked dd.zones{display:grid;grid-template-columns:auto auto;column-gap:18px;row-gap:6px;font-size:max(.72em,15px);line-height:1.25;align-content:center}
 .when.stacked dd.zones .z{display:contents}
 .when.stacked dd.zones b{font-weight:400;color:var(--fg)}
