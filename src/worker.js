@@ -29,18 +29,33 @@ const MSG = {
 };
 const msg = (lang, key) => (MSG[lang] || MSG.en)[key];
 
+// Schema upgrades run by the Worker itself through its own database binding, once per isolate.
+// Additive and idempotent, mirroring migrations/0002 and 0003, so no deploy step needs database rights.
+let schemaReady = null;
+function ensureSchema(env) {
+  schemaReady ??= (async () => {
+    const cols = (await env.DB.prepare("PRAGMA table_info(registrations)").all()).results.map((c) => c.name);
+    const stmts = [env.DB.prepare(`CREATE TABLE IF NOT EXISTS event_stats (event TEXT NOT NULL, invited_by TEXT NOT NULL, status TEXT NOT NULL, n INTEGER NOT NULL, archived_at TEXT NOT NULL, PRIMARY KEY (event, invited_by, status))`)];
+    if (!cols.includes("marketing_consent")) stmts.push(env.DB.prepare("ALTER TABLE registrations ADD COLUMN marketing_consent INTEGER NOT NULL DEFAULT 0"));
+    if (!cols.includes("marketing_consent_text")) stmts.push(env.DB.prepare("ALTER TABLE registrations ADD COLUMN marketing_consent_text TEXT"));
+    await env.DB.batch(stmts);
+  })().catch((e) => { schemaReady = null; throw e; });
+  return schemaReady;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, "") || "/";
     if (path === "/robots.txt") return new Response(robots(), { headers: { "Content-Type": "text/plain", ...NOINDEX } });
     if (path === "/") return Response.redirect("https://veleci.com/", 302);
-    if (path === "/api/register" && request.method === "POST") return register(request, env, ctx);
+    if (path === "/api/register" && request.method === "POST") { await ensureSchema(env); return register(request, env, ctx); }
     if (path === "/admin" || path.startsWith("/api/admin/")) {
       const who = await adminIdentity(request, env);
       const scope = who ? adminScope(who, env) : [];
       if (!who || !scope.length) return new Response("Forbidden", { status: 403, headers: SEC });
       if (path === "/admin") return new Response(ADMIN_HTML, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", ...SEC } });
+      await ensureSchema(env);
       if (path === "/api/admin/registrations" && request.method === "GET") return listRegs(url, env, scope);
       if (path === "/api/admin/status" && request.method === "POST") return setStatus(request, env, who, scope);
       if (path === "/api/admin/export.csv" && request.method === "GET") return exportCsv(url, env, scope);
@@ -53,7 +68,7 @@ export default {
   },
 
   async scheduled(controller, env, ctx) {
-    ctx.waitUntil(purgeExpired(env));
+    ctx.waitUntil(ensureSchema(env).then(() => purgeExpired(env)));
   }
 };
 
