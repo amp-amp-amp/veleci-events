@@ -43,7 +43,7 @@ ${entities}
   </ul>
 
   <h2>Personal data we collect</h2>
-  <p>The information you provide in the registration form and a record of your consent.</p>
+  <p>The information you provide in the registration form, a record of your consent and basic technical data used to protect the form from misuse. You need to provide these details to register. We do not use automated decision-making.</p>
 
   <h2>How we use your personal data</h2>
   <p>To process your registration, deliver the webinar and follow up with you afterwards. Where you have opted in, to send you invitations to future events and occasional updates.</p>
@@ -55,7 +55,7 @@ ${entities}
   <p>We share your personal data only with service providers that help us run the webinar. We do not sell your personal data.</p>
 
   <h2>International transfers</h2>
-  <p>Your personal data may be processed outside your country of residence, including in the EU and the UAE, with appropriate safeguards in place.</p>
+  <p>Your personal data may be processed outside your country of residence, including in the EU and the UAE, with appropriate safeguards, such as standard contractual clauses, where required.</p>
 
   <h2>Data retention</h2>
   <p>We retain your personal data for 12 months after the webinar. Where you have opted in to receive updates, we retain your contact details until you unsubscribe.</p>
@@ -64,7 +64,7 @@ ${entities}
   <p>Access to your personal data is limited to authorised personnel. We apply appropriate technical and organisational measures to protect it.</p>
 
   <h2>Your rights</h2>
-  <p>You may request access to, correction or deletion of your personal data, or withdraw your consent, by contacting <a href="mailto:contact@veleci.com">contact@veleci.com</a>. You also have the right to lodge a complaint with a data protection authority.</p>
+  <p>You may request access to, correction, deletion or restriction of your personal data, or a copy in a portable format, and withdraw your consent at any time, by contacting <a href="mailto:contact@veleci.com">contact@veleci.com</a>. You also have the right to lodge a complaint with a data protection authority.</p>
 
   <a class="back" href="/${esc(ev.slug)}">← Back to the webinar</a>
 </main>
