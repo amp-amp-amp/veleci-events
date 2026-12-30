@@ -11,9 +11,7 @@
     "run_worker_first": true
   },
   // Production only on events.veleci.com; no public *.workers.dev address.
-  // Preview URLs give each preview build its own link for review before merging.
   "workers_dev": false,
-  "preview_urls": true,
   "routes": [
     { "pattern": "events.veleci.com", "custom_domain": true }
   ],
@@ -36,5 +34,10 @@
   "keep_vars": false,
   // Daily at 03:17 UTC: delete applications 12 months after each event
   "triggers": { "crons": ["17 3 * * *"] },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Worker Previews (one per branch / pull request) for review before merging.
+  // Deliberately empty: previews get no database, no secrets and no admin settings,
+  // so a preview can never read or write production applications. Pages are served from
+  // the static build; forms on preview hosts run in demo mode and send nothing.
+  "previews": {}
 }
