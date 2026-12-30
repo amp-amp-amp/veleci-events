@@ -1,0 +1,22 @@
+{
+  "slug": "capital-protection",
+  "legacy": true,
+  "status": "closed",
+  "lang": "ru",
+  "title": "Защита частного капитала",
+  "date": "2026-11-17",
+  "closes_at": "2026-11-17T09:30:00Z",
+  "partner": "Enter.Wealth",
+  "admins": [
+    "pevnitskiy@corp.enter.global"
+  ],
+  "zoom_webinar_id": null,
+  "invited_options": [
+    "Enter.Wealth",
+    "VELECI",
+    "Банк или брокер-партнёр",
+    "Другое"
+  ],
+  "consent_text": "Я даю согласие Vertex Consulting LLC (VELECI) и 3XE Accounting Solutions – FZCO (Enter.Wealth) на обработку указанных мной персональных данных, в том числе на их хранение и обработку за пределами страны моего проживания, для рассмотрения заявки, организации вебинара и связи со мной по его итогам.",
+  "_note": "Russian webinar of 17 Nov 2026. Its page is the static file public/capital-protection.html and is not built from the template. This entry exists only so the admin area and the 12-month deletion of applications cover it."
+}

@@ -103,7 +103,7 @@ function render(){
     <td class="when">${fmt(r.created_at)}${S.event?'':'<div class="meta">'+esc(r.event)+'</div>'}</td>
     <td><div class="name">${esc(r.name)}</div><div class="sub">${esc(r.position)}, ${esc(r.organisation)}</div><div class="meta">${esc(r.country)}</div></td>
     <td><span class="sub">${esc(r.email)}</span></td>
-    <td>${esc(r.invited_by)}${r.invited_by_detail?'<div class="sub">'+esc(r.invited_by_detail)+'</div>':''}${r.src?'<div class="meta">метка: '+esc(r.src)+'</div>':''}</td>
+    <td>${esc(r.invited_by)}${r.invited_by_detail?'<div class="sub">'+esc(r.invited_by_detail)+'</div>':''}${r.src?'<div class="meta">метка: '+esc(r.src)+'</div>':''}${r.marketing_consent?'<div class="meta">✓ согласие на рассылку</div>':''}</td>
     <td><div class="q">${esc(r.question||'—')}</div></td>
     <td><span class="status s-${r.status}">${LABEL[r.status]}</span>
       <div class="acts">${['approved','hold','rejected'].map(s=>`<button class="a-${s}${r.status===s?' on':''}" data-s="${s}">${LABEL[s]}</button>`).join('')}</div>
