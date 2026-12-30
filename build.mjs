@@ -49,7 +49,7 @@ for (const ev of published) {
 // Event list for the Worker: only what the server needs, no page texts.
 const server = Object.fromEntries(published.map((e) => [e.slug, {
   title: e.title, lang: e.lang, status: e.status, date: e.date, closes_at: e.closes_at,
-  invited_options: e.invited_options, consent_text: e.consent_text,
+  invited_options: e.invited_options, consent_text: e.consent_text, marketing_consent_text: e.marketing_consent_text ?? null,
   admins: e.admins.map((a) => a.toLowerCase()), zoom_webinar_id: e.zoom_webinar_id ?? null
 }]));
 writeFileSync("src/events.generated.js",

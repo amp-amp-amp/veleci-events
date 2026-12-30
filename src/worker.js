@@ -79,6 +79,8 @@ async function register(request, env, ctx) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email)) return json({ error: msg(L, "email") }, 400);
   if (!ev.invited_options.includes(f.invited_by)) return json({ error: msg(L, "invited") }, 400);
   if (body.consent !== true) return json({ error: msg(L, "consent") }, 400);
+  // Separate, optional consent: stored only if this event offers it and the box was ticked.
+  const mkt = body.marketing_consent === true && !!ev.marketing_consent_text;
   const ip = request.headers.get("CF-Connecting-IP") || "";
   if (env.TURNSTILE_SECRET) {
     const fd = new FormData();
@@ -95,10 +97,10 @@ async function register(request, env, ctx) {
   }
   try {
     await env.DB.prepare(
-      `INSERT INTO registrations (event,name,organisation,position,email,country,invited_by,invited_by_detail,question,src,consent,consent_text,ip_country,ip_hash)
-       VALUES (?,?,?,?,?,?,?,?,?,?,1,?,?,?)`
+      `INSERT INTO registrations (event,name,organisation,position,email,country,invited_by,invited_by_detail,question,src,consent,consent_text,marketing_consent,marketing_consent_text,ip_country,ip_hash)
+       VALUES (?,?,?,?,?,?,?,?,?,?,1,?,?,?,?,?)`
     ).bind(slug, f.name, f.organisation, f.position, f.email, f.country, f.invited_by, f.invited_by_detail || null,
-      f.question || null, f.src || null, ev.consent_text, request.headers.get("CF-IPCountry") || null, ipHash).run();
+      f.question || null, f.src || null, ev.consent_text, mkt ? 1 : 0, mkt ? ev.marketing_consent_text : null, request.headers.get("CF-IPCountry") || null, ipHash).run();
   } catch (e) {
     if (String(e).includes("UNIQUE")) return json({ ok: true, duplicate: true });
     return json({ error: msg(L, "save") }, 500);
@@ -167,7 +169,7 @@ async function exportCsv(url, env, scope) {
   if (st && STATUSES.includes(st)) { sql += " AND status = ?"; args.push(st); }
   sql += " ORDER BY created_at";
   const { results } = await env.DB.prepare(sql).bind(...args).all();
-  const cols = ["id", "event", "created_at", "status", "name", "organisation", "position", "email", "country", "invited_by", "invited_by_detail", "src", "question", "note", "reviewed_by", "reviewed_at"];
+  const cols = ["id", "event", "created_at", "status", "name", "organisation", "position", "email", "country", "invited_by", "invited_by_detail", "src", "question", "marketing_consent", "note", "reviewed_by", "reviewed_at"];
   const esc = (v) => { const s = v == null ? "" : String(v); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const csv = "\uFEFF" + [cols.join(","), ...results.map((r) => cols.map((c) => esc(r[c])).join(","))].join("\r\n");
   const name = `registrations-${ev || "all"}${st ? "-" + st : ""}.csv`;
