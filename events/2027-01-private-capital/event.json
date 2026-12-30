@@ -62,7 +62,7 @@
     "when_full": "Wednesday, 20 January 2027, 12:00–13:30 (Dubai)",
     "where": "Zoom, link sent by email",
     "language": "English",
-    "privacy_note": "Your data is stored on Cloudflare servers in Western Europe, is accessible only to the organisers and is deleted 12 months after the webinar. The webinar link is sent by email and you join via Zoom. To access, correct or delete your data, or to withdraw your consent, write to contact@veleci.com.",
+    "privacy_note": "Your data is stored in Western Europe, seen only by the organisers and deleted 12 months after the webinar. To access or delete it, or to withdraw consent, write to contact@veleci.com.",
     "done_text": "Thank you. Once your registration is confirmed, we will send your Zoom link to {email}."
   },
   "speakers": [
@@ -168,8 +168,8 @@
     "Partner bank or broker",
     "Other"
   ],
-  "consent_text": "I consent to Vertex Consulting LLC (VELECI) and 3XE Accounting Solutions – FZCO (Enter.Wealth) processing my personal data, including storing and processing it outside my country of residence, to review my registration, organise the webinar and contact me about it afterwards.",
-  "marketing_consent_text": "I would like to receive invitations to future events and occasional updates from VELECI and Enter.Wealth. I can unsubscribe at any time using the link in any email.",
+  "consent_text": "I agree that VELECI and Enter.Wealth may process my data to manage my registration and the webinar, including outside my country of residence.",
+  "marketing_consent_text": "Send me invitations to future webinars and updates from VELECI and Enter.Wealth. I can unsubscribe at any time.",
   "legal": {
     "disclaimer": "The webinar is for information only and does not constitute legal, tax or investment advice.",
     "entities": [
