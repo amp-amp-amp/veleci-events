@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync, rmSync, mkdirSync, cpSync } from "node:fs";
 import { join } from "node:path";
 import { renderPage } from "./templates/page.mjs";
+import { renderPrivacy } from "./templates/privacy.mjs";
 
 const SITE_URL = "https://events.veleci.com";
 const TURNSTILE_SITEKEY = "0x4AAAAAAFw-vdwpOYReSS0i"; // public key, safe to publish
@@ -44,12 +45,15 @@ for (const ev of published) {
   if (ev.legacy) continue;
   if (existsSync(join("public", `${ev.slug}.html`))) throw new Error(`${ev.slug}: public/${ev.slug}.html already exists`);
   writeFileSync(join("dist", `${ev.slug}.html`), renderPage(ev, css, { turnstileSitekey: TURNSTILE_SITEKEY, siteUrl: SITE_URL }));
+  if (ev.consent_text.includes("{privacy}")) writeFileSync(join("dist", `${ev.slug}-privacy.html`), renderPrivacy(ev, css, { siteUrl: SITE_URL }));
 }
+// The consent wording stored with each registration: the link written out in full.
+const storedConsent = (e) => e.consent_text.replace("{privacy}", `privacy notice (${SITE_URL}/${e.slug}-privacy)`);
 
 // Event list for the Worker: only what the server needs, no page texts.
 const server = Object.fromEntries(published.map((e) => [e.slug, {
   title: e.title, lang: e.lang, status: e.status, date: e.date, closes_at: e.closes_at,
-  invited_options: e.invited_options, consent_text: e.consent_text, marketing_consent_text: e.marketing_consent_text ?? null,
+  invited_options: e.invited_options, consent_text: storedConsent(e), marketing_consent_text: e.marketing_consent_text ?? null,
   admins: e.admins.map((a) => a.toLowerCase()), zoom_webinar_id: e.zoom_webinar_id ?? null
 }]));
 writeFileSync("src/events.generated.js",

@@ -163,8 +163,8 @@ ${ev.invited_options.map((o) => `              <option>${esc(o)}</option>`).join
           <div class="field"><label for="f-who">${f.who} <span class="opt">${f.optional}</span></label><input id="f-who" name="invited_by_detail" type="text" maxlength="160" placeholder="${f.whoPlaceholder}"></div>
           <div class="field full"><label for="f-q">${f.question} <span class="opt">${f.optional}</span></label><textarea id="f-q" name="question" maxlength="1500"></textarea></div>
           <label class="consent" id="c-wrap" for="f-consent"><input id="f-consent" name="consent" type="checkbox" required>
-            <span>${esc(ev.consent_text)}</span></label>
-          <p class="privacy-note">${esc(t.privacy_note)}</p>${ev.marketing_consent_text ? `
+            <span>${esc(ev.consent_text).replace("{privacy}", `<a href="/${esc(ev.slug)}-privacy" target="_blank" rel="noopener">privacy notice</a>`)}</span></label>${t.privacy_note ? `
+          <p class="privacy-note">${esc(t.privacy_note)}</p>` : ""}${ev.marketing_consent_text ? `
           <label class="consent" for="f-mkt"><input id="f-mkt" name="marketing_consent" type="checkbox">
             <span>${esc(ev.marketing_consent_text)}</span></label>` : ""}
           <input type="hidden" name="src" id="f-src">

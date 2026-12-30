@@ -62,7 +62,6 @@
     "when_full": "Wednesday, 20 January 2027, 12:00–13:30 (Dubai)",
     "where": "Zoom, link sent by email",
     "language": "English",
-    "privacy_note": "We delete your details 12 months after the webinar. To access or delete them, or to withdraw consent, write to contact@veleci.com.",
     "done_text": "Thank you. Once your registration is confirmed, we will send your Zoom link to {email}."
   },
   "speakers": [
@@ -168,8 +167,8 @@
     "Partner bank or broker",
     "Other"
   ],
-  "consent_text": "I agree that VELECI and Enter.Wealth may process my data to manage my registration and the webinar, including outside my country of residence.",
-  "marketing_consent_text": "Send me invitations to future webinars and updates from VELECI and Enter.Wealth. I can unsubscribe at any time.",
+  "consent_text": "I agree to the {privacy}.",
+  "marketing_consent_text": "Send me invitations to future webinars.",
   "legal": {
     "disclaimer": "The webinar is for information only and does not constitute legal, tax or investment advice.",
     "entities": [
@@ -189,5 +188,6 @@
       }
     ],
     "contact": "Questions: contact@veleci.com"
-  }
+  },
+  "privacy_updated": "30 December 2026"
 }
