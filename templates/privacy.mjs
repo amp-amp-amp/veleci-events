@@ -52,7 +52,7 @@ ${entities}
   <p>Your consent, which you may withdraw at any time.</p>
 
   <h2>Sharing your personal data</h2>
-  <p>We share your personal data only with service providers that help us run the webinar, such as Cloudflare, Zoom and Attio. We do not sell your personal data.</p>
+  <p>We share your personal data only with service providers that help us run the webinar. We do not sell your personal data.</p>
 
   <h2>International transfers</h2>
   <p>Your personal data may be processed outside your country of residence, including in the EU and the UAE, with appropriate safeguards in place.</p>
