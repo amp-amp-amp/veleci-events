@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Заявки · VELECI Events</title>
+<title>Registrations · VELECI Events</title>
 <link rel="icon" href="/assets/favicon-32.png">
 <style>
 @font-face{font-family:'Roboto';font-weight:400;font-display:swap;src:url(/assets/fonts/roboto-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2116,U+2190-2199}
@@ -35,7 +35,9 @@ aside{border-right:1px solid var(--line);background:var(--panel);padding:20px 14
 .brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px}
 .brand img{height:16px;width:auto;display:block}
 .brand span{color:var(--faint);font:400 13px/1 var(--fc);letter-spacing:.08em;text-transform:uppercase}
-.evlist{display:grid;gap:6px;margin-top:10px}
+.evlist{display:grid;gap:6px}
+.grp{padding:14px 8px 4px}.grp:first-child{padding-top:0}
+.more{background:transparent;border:1px dashed var(--line2);border-radius:10px;padding:10px;color:var(--muted);cursor:pointer;font-size:13px}.more:hover{color:var(--fg)}
 .ev{display:grid;gap:4px;text-align:left;width:100%;background:transparent;border:1px solid transparent;border-radius:10px;padding:12px;cursor:pointer}
 .ev:hover{background:var(--hover)}
 .ev[aria-current=true]{background:var(--panel2);border-color:var(--line2)}
@@ -173,10 +175,9 @@ kbd{font:500 11px/1 var(--f);border:1px solid var(--line2);border-bottom-width:2
 <body>
 <div class="app" id="app">
   <aside>
-    <div class="brand"><img src="/assets/veleci.webp" alt="VELECI"><span>Заявки</span></div>
-    <div class="cap" style="padding:0 8px">Мероприятия</div>
-    <nav class="evlist" id="evlist" aria-label="Мероприятия"></nav>
-    <select class="evselect" id="evselect" aria-label="Мероприятие"></select>
+    <div class="brand"><img src="/assets/veleci.webp" alt="VELECI"><span>Registrations</span></div>
+    <nav class="evlist" id="evlist" aria-label="Events"></nav>
+    <select class="evselect" id="evselect" aria-label="Event"></select>
   </aside>
 
   <main>
@@ -188,9 +189,9 @@ kbd{font:500 11px/1 var(--f);border:1px solid var(--line2);border-bottom-width:2
           <div class="sub" id="hSub"></div>
         </div>
         <div class="actions">
-          <button class="btn" id="copyApproved" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Email одобренных</button>
-          <a class="btn" id="csvApproved" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>CSV одобренных</a>
-          <a class="btn primary" id="csvAll" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>CSV всех</a>
+          <button class="btn" id="copyApproved" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy approved emails</button>
+          <a class="btn" id="csvApproved" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>CSV: approved</a>
+          <a class="btn primary" id="csvAll" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>CSV: all</a>
         </div>
       </div>
 
@@ -198,29 +199,29 @@ kbd{font:500 11px/1 var(--f);border:1px solid var(--line2);border-bottom-width:2
 
       <div class="tools">
         <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" id="q" placeholder="Имя, организация, email, страна" aria-label="Поиск"></label>
+          <input type="search" id="q" placeholder="Name, organisation, email, country" aria-label="Search"></label>
         <div class="bulk" id="bulk"><span id="bulkN"></span>
-          <button type="button" data-bulk="approved">Одобрить</button>
-          <button type="button" data-bulk="hold">Под вопросом</button>
-          <button type="button" data-bulk="rejected">Отказ</button>
-          <button type="button" data-bulk="clear">Снять выбор</button>
+          <button type="button" data-bulk="approved">Approve</button>
+          <button type="button" data-bulk="hold">On hold</button>
+          <button type="button" data-bulk="rejected">Reject</button>
+          <button type="button" data-bulk="clear">Clear selection</button>
         </div>
       </div>
 
-      <div class="list" id="list" role="table" aria-label="Заявки"></div>
+      <div class="list" id="list" role="table" aria-label="Registrations"></div>
     </section>
-    <div class="empty" id="loading">Загрузка…</div>
+    <div class="empty" id="loading">Loading…</div>
   </main>
 </div>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Заявка" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="Registration" aria-hidden="true">
   <div class="dh">
     <span class="cap" id="dPos"></span>
     <div class="nav">
-      <button class="qb" type="button" id="dPrev" aria-label="Предыдущая"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
-      <button class="qb" type="button" id="dNext" aria-label="Следующая"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
-      <button class="qb" type="button" id="dClose" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <button class="qb" type="button" id="dPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button class="qb" type="button" id="dNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button class="qb" type="button" id="dClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
   </div>
   <div class="db" id="dBody"></div>
@@ -228,10 +229,10 @@ kbd{font:500 11px/1 var(--f);border:1px solid var(--line2);border-bottom-width:2
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const S={events:[],regs:[],event:'',filter:'all',q:'',sel:new Set(),open:null};
-const LABEL={new:'Новая',approved:'Одобрена',hold:'Под вопросом',rejected:'Отказ'};
-const TILE={all:'Всего',new:'Новые',approved:'Одобрены',hold:'Под вопросом',rejected:'Отказ'};
-const EVST={open:'Регистрация открыта',closed:'Регистрация закрыта',draft:'Черновик'};
+const S={events:[],regs:[],event:'',filter:'all',q:'',sel:new Set(),open:null,allPast:false};
+const LABEL={new:'New',approved:'Approved',hold:'On hold',rejected:'Rejected'};
+const TILE={all:'Total',new:'New',approved:'Approved',hold:'On hold',rejected:'Rejected'};
+const EVST={open:'Registration open',closed:'Registration closed',draft:'Draft'};
 const ICON={
   approved:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
   hold:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6v12M15 6v12"/></svg>',
@@ -241,19 +242,19 @@ const ICON={
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TZ='Asia/Dubai';
-const fDate=iso=>new Date(iso+'T12:00:00Z').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).replace(/\s?г\.$/,'');
-const fShort=iso=>new Date(iso).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:TZ});
-const fFull=iso=>new Date(iso).toLocaleString('ru-RU',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:TZ}).replace(' г. в ',', ')+' по Дубаю';
+const fDate=iso=>new Date(iso+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const fShort=iso=>new Date(iso).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:TZ});
+const fFull=iso=>new Date(iso).toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:TZ}).replace(' at ',', ')+' Dubai time';
 const total=c=>c.new+c.approved+c.hold+c.rejected;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800);}
 async function copyText(text,msg){
   try{await navigator.clipboard.writeText(text);toast(msg);}
-  catch{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast(msg);}catch{toast('Не удалось скопировать');}t.remove();}
+  catch{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast(msg);}catch{toast('Could not copy');}t.remove();}
 }
 
 async function load(slug){
   const r=await fetch('/api/admin/registrations'+(slug?'?event='+encodeURIComponent(slug):''));
-  if(!r.ok){$('loading').textContent='Нет доступа или ошибка загрузки.';return false;}
+  if(!r.ok){$('loading').textContent='No access, or the data could not be loaded.';return false;}
   const j=await r.json();S.events=j.events;S.regs=j.registrations;return true;
 }
 async function pick(slug){
@@ -263,9 +264,9 @@ async function pick(slug){
 }
 async function init(){
   if(!await load('')) return;
-  if(!S.events.length){$('loading').textContent='Нет мероприятий, к которым у вас есть доступ.';return;}
+  if(!S.events.length){$('loading').textContent='You have no events to manage.';return;}
   const want=decodeURIComponent(location.hash.slice(1));
-  const def=S.events.find(e=>e.slug===want)||S.events.find(e=>e.status==='open')||S.events[0];
+  const today=new Date().toISOString().slice(0,10);const def=S.events.find(e=>e.slug===want)||[...S.events].filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date))[0]||S.events[0];
   await pick(def.slug);
 }
 
@@ -278,13 +279,22 @@ function counts(){const c={new:0,approved:0,hold:0,rejected:0};S.regs.forEach(r=
 function renderEvents(){
   const cur=S.events.find(e=>e.slug===S.event);
   if(cur) cur.counts=counts();
-  $('evlist').innerHTML=S.events.map(e=>`<button class="ev" type="button" data-ev="${esc(e.slug)}" aria-current="${e.slug===S.event}">
+  const today=new Date().toISOString().slice(0,10);
+  const card=e=>`<button class="ev" type="button" data-ev="${esc(e.slug)}" aria-current="${e.slug===S.event}">
       <span class="d">${fDate(e.date)}</span>
       <span class="t">${esc(e.title)}</span>
-      <span class="c"><span class="tag ${e.status==='open'?'open':''}">${e.status==='open'?'Открыта':e.status==='draft'?'Черновик':'Закрыта'}</span><span class="tag">${esc((e.lang||'').toUpperCase())}</span>
-      <span class="num">${total(e.counts)} заявок</span>${e.counts.new?`<b class="num">${e.counts.new} новых</b>`:''}</span>
-    </button>`).join('');
-  $('evselect').innerHTML=S.events.map(e=>`<option value="${esc(e.slug)}"${e.slug===S.event?' selected':''}>${esc(e.title)} · ${fDate(e.date)}</option>`).join('');
+      <span class="c"><span class="tag ${e.status==='open'?'open':''}">${e.status==='open'?'Open':e.status==='draft'?'Draft':'Closed'}</span><span class="tag">${esc((e.lang||'').toUpperCase())}</span>
+      <span class="num">${total(e.counts)} registrations</span>${e.counts.new?`<b class="num">${e.counts.new} new</b>`:''}</span>
+    </button>`;
+  const up=S.events.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
+  const past=S.events.filter(e=>e.date<today);
+  const PAST_MAX=5, showAll=S.allPast||past.slice(PAST_MAX).some(e=>e.slug===S.event);
+  const pastShown=showAll?past:past.slice(0,PAST_MAX);
+  $('evlist').innerHTML=
+    (up.length?`<div class="cap grp">Upcoming</div>${up.map(card).join('')}`:'')+
+    (past.length?`<div class="cap grp">Past</div>${pastShown.map(card).join('')}${past.length>pastShown.length?`<button class="more" type="button" data-more>Show ${past.length-pastShown.length} more</button>`:''}`:'');
+  const opt=e=>`<option value="${esc(e.slug)}"${e.slug===S.event?' selected':''}>${esc(e.title)} · ${fDate(e.date)}</option>`;
+  $('evselect').innerHTML=(up.length?`<optgroup label="Upcoming">${up.map(opt).join('')}</optgroup>`:'')+(past.length?`<optgroup label="Past">${past.map(opt).join('')}</optgroup>`:'');
 }
 
 function render(){
@@ -293,8 +303,8 @@ function render(){
   renderEvents();
   $('hCap').textContent=`${fDate(e.date)} · ${(e.lang||'').toUpperCase()}`;
   $('hTitle').textContent=e.title;
-  const closes=e.closes_at?(e.status==='open'?'приём до '+fFull(e.closes_at):''):'';
-  $('hSub').innerHTML=`<span>${EVST[e.status]||''}${closes?', '+esc(closes):''}</span><a href="/${encodeURIComponent(e.slug)}" target="_blank" rel="noopener">Страница мероприятия ↗</a>`;
+  const closes=e.closes_at?(e.status==='open'?'closes '+fFull(e.closes_at):''):'';
+  $('hSub').innerHTML=`<span>${EVST[e.status]||''}${closes?', '+esc(closes):''}</span><a href="/${encodeURIComponent(e.slug)}" target="_blank" rel="noopener">Event page ↗</a>`;
   const base='/api/admin/export.csv?event='+encodeURIComponent(S.event);
   $('csvAll').href=base;$('csvApproved').href=base+'&status=approved';
 
@@ -307,11 +317,11 @@ function renderList(){
   const rows=visible();
   for(const id of [...S.sel]) if(!S.regs.some(r=>r.id===id)) S.sel.delete(id);
   const allSel=rows.length&&rows.every(r=>S.sel.has(r.id));
-  const hd=`<div class="row hd" role="row"><span class="c-cb"><input type="checkbox" id="selAll" aria-label="Выбрать все" ${allSel?'checked':''}></span><span class="cap">Участник</span><span class="cap c-country">Страна</span><span class="cap">Кто пригласил</span><span class="cap c-date">Подана</span><span class="cap" style="text-align:right">Статус</span></div>`;
-  if(!rows.length){$('list').innerHTML=hd+`<div class="empty">${S.regs.length?'Ничего не найдено.':'Заявок пока нет.'}</div>`;updateBulk();return;}
+  const hd=`<div class="row hd" role="row"><span class="c-cb"><input type="checkbox" id="selAll" aria-label="Select all" ${allSel?'checked':''}></span><span class="cap">Participant</span><span class="cap c-country">Country</span><span class="cap">Invited by</span><span class="cap c-date">Submitted</span><span class="cap" style="text-align:right">Status</span></div>`;
+  if(!rows.length){$('list').innerHTML=hd+`<div class="empty">${S.regs.length?'Nothing matches.':'No registrations yet.'}</div>`;updateBulk();return;}
   $('list').innerHTML=hd+rows.map(r=>`<div class="row${S.sel.has(r.id)?' sel':''}${S.open===r.id?' active':''}" role="row" data-id="${r.id}">
-      <span class="c-cb"><input type="checkbox" aria-label="Выбрать" ${S.sel.has(r.id)?'checked':''}></span>
-      <span class="cell who"><div class="n">${esc(r.name)}${r.question?'<span class="qmark" title="Есть вопрос к спикерам">● вопрос</span>':''}</div><div class="o">${esc([r.position,r.organisation].filter(Boolean).join(', '))}</div></span>
+      <span class="c-cb"><input type="checkbox" aria-label="Select" ${S.sel.has(r.id)?'checked':''}></span>
+      <span class="cell who"><div class="n">${esc(r.name)}${r.question?'<span class="qmark" title="Has a question for the speakers">● question</span>':''}</div><div class="o">${esc([r.position,r.organisation].filter(Boolean).join(', '))}</div></span>
       <span class="cell dim c-country">${esc(r.country)}</span>
       <span class="cell dim c-inv">${esc(r.invited_by)}${r.invited_by_detail?' · '+esc(r.invited_by_detail):''}</span>
       <span class="cell dim num c-date">${fShort(r.created_at)}</span>
@@ -322,13 +332,13 @@ function renderList(){
     </div>`).join('');
   updateBulk();
 }
-function updateBulk(){const n=S.sel.size;$('bulk').classList.toggle('on',n>0);$('bulkN').textContent='Выбрано: '+n;}
+function updateBulk(){const n=S.sel.size;$('bulk').classList.toggle('on',n>0);$('bulkN').textContent=n+' selected';}
 
 async function update(id,patch,quiet){
   const r=await fetch('/api/admin/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,...patch})});
-  if(!r.ok){toast('Не удалось сохранить');return false;}
+  if(!r.ok){toast('Could not save');return false;}
   const j=await r.json();const i=S.regs.findIndex(x=>x.id===id);if(i>=0)S.regs[i]=j.registration;
-  if(!quiet){render();if(S.open===id)renderDrawer();toast('Сохранено');}
+  if(!quiet){render();if(S.open===id)renderDrawer();toast('Saved');}
   return true;
 }
 
@@ -339,30 +349,30 @@ function step(d){const rows=visible();const i=rows.findIndex(r=>r.id===S.open);c
 function renderDrawer(){
   const r=S.regs.find(x=>x.id===S.open);if(!r){closeDrawer();return;}
   const rows=visible();const i=rows.findIndex(x=>x.id===r.id);
-  $('dPos').textContent=i>=0?`Заявка ${i+1} из ${rows.length}`:'Заявка';
+  $('dPos').textContent=i>=0?`Registration ${i+1} of ${rows.length}`:'Registration';
   $('dPrev').disabled=i<=0;$('dNext').disabled=i<0||i>=rows.length-1;
   $('dBody').innerHTML=`
     <div><h2>${esc(r.name)}</h2><div class="role">${esc([r.position,r.organisation].filter(Boolean).join(', '))}</div></div>
-    <div class="seg" role="group" aria-label="Статус">${['new','approved','hold','rejected'].map(s=>`<button type="button" class="k-${s}" data-ds="${s}" aria-pressed="${r.status===s}">${LABEL[s]}</button>`).join('')}</div>
+    <div class="seg" role="group" aria-label="Status">${['new','approved','hold','rejected'].map(s=>`<button type="button" class="k-${s}" data-ds="${s}" aria-pressed="${r.status===s}">${LABEL[s]}</button>`).join('')}</div>
     <dl class="facts">
       <dt>Email</dt><dd><button class="copy" type="button" data-copy="${esc(r.email)}">${esc(r.email)}${ICON.copy}</button></dd>
-      <dt>Страна</dt><dd>${esc(r.country)||'—'}</dd>
-      <dt>Кто пригласил</dt><dd>${esc(r.invited_by)}${r.invited_by_detail?'<div class="dim">'+esc(r.invited_by_detail)+'</div>':''}</dd>
-      ${r.src?`<dt>Метка ссылки</dt><dd>${esc(r.src)}</dd>`:''}
-      <dt>Подана</dt><dd>${fFull(r.created_at)}</dd>
-      <dt>Рассылка</dt><dd>${r.marketing_consent?'<span class="yes">Согласие дано</span>':'<span class="no">Нет согласия</span>'}</dd>
+      <dt>Country</dt><dd>${esc(r.country)||'—'}</dd>
+      <dt>Invited by</dt><dd>${esc(r.invited_by)}${r.invited_by_detail?'<div class="dim">'+esc(r.invited_by_detail)+'</div>':''}</dd>
+      ${r.src?`<dt>Link tag</dt><dd>${esc(r.src)}</dd>`:''}
+      <dt>Submitted</dt><dd>${fFull(r.created_at)}</dd>
+      <dt>Mailing list</dt><dd>${r.marketing_consent?'<span class="yes">Opted in</span>':'<span class="no">Not opted in</span>'}</dd>
     </dl>
-    <div class="block"><span class="cap">Вопрос к спикерам</span>${r.question?`<div class="quote">${esc(r.question)}</div>`:'<span class="dim">Нет</span>'}</div>
-    <div class="block"><span class="cap">Заметка</span><textarea id="dNote" placeholder="Видна всем, у кого есть доступ к этому мероприятию">${esc(r.note||'')}</textarea>
-      ${r.reviewed_by?`<span class="meta">Изменено: ${esc(r.reviewed_by)}, ${fFull(r.reviewed_at)}</span>`:''}</div>
-    <div class="block"><span class="cap">Согласия при регистрации</span>
+    <div class="block"><span class="cap">Question for the speakers</span>${r.question?`<div class="quote">${esc(r.question)}</div>`:'<span class="dim">None</span>'}</div>
+    <div class="block"><span class="cap">Note</span><textarea id="dNote" placeholder="Visible to everyone with access to this event">${esc(r.note||'')}</textarea>
+      ${r.reviewed_by?`<span class="meta">Last changed by ${esc(r.reviewed_by)}, ${fFull(r.reviewed_at)}</span>`:''}</div>
+    <div class="block"><span class="cap">Consent given at registration</span>
       <div class="meta">${esc(r.consent_text||'—')}</div>
       ${r.marketing_consent&&r.marketing_consent_text?`<div class="meta">${esc(r.marketing_consent_text)}</div>`:''}</div>
-    <div class="keys"><kbd>A</kbd> одобрить · <kbd>H</kbd> под вопросом · <kbd>R</kbd> отказ · <kbd>←</kbd><kbd>→</kbd> соседние · <kbd>Esc</kbd> закрыть</div>`;
+    <div class="keys"><kbd>A</kbd> approve · <kbd>H</kbd> hold · <kbd>R</kbd> reject · <kbd>←</kbd><kbd>→</kbd> previous / next · <kbd>Esc</kbd> close</div>`;
 }
 
 /* Events */
-$('evlist').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(b&&b.dataset.ev!==S.event)pick(b.dataset.ev);});
+$('evlist').addEventListener('click',e=>{if(e.target.closest('[data-more]')){S.allPast=true;renderEvents();return;}const b=e.target.closest('[data-ev]');if(b&&b.dataset.ev!==S.event)pick(b.dataset.ev);});
 $('evselect').addEventListener('change',e=>pick(e.target.value));
 $('tiles').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){S.filter=b.dataset.f;S.sel.clear();render();}});
 $('q').addEventListener('input',e=>{S.q=e.target.value;renderList();});
@@ -381,11 +391,11 @@ $('bulk').addEventListener('click',async e=>{
   const ids=[...S.sel];let ok=0;
   for(const id of ids) if(await update(id,{status:b.dataset.bulk},true)) ok++;
   S.sel.clear();render();if(S.open!=null)renderDrawer();
-  toast(`${LABEL[b.dataset.bulk]}: ${ok} из ${ids.length}`);
+  toast(`${LABEL[b.dataset.bulk]}: ${ok} of ${ids.length}`);
 });
 $('dBody').addEventListener('click',e=>{
   const s=e.target.closest('[data-ds]');if(s){update(S.open,{status:s.dataset.ds});return;}
-  const c=e.target.closest('[data-copy]');if(c)copyText(c.dataset.copy,'Email скопирован');
+  const c=e.target.closest('[data-copy]');if(c)copyText(c.dataset.copy,'Email copied');
 });
 $('dBody').addEventListener('change',e=>{if(e.target.id==='dNote')update(S.open,{note:e.target.value});});
 $('dPrev').addEventListener('click',()=>step(-1));
@@ -404,8 +414,8 @@ document.addEventListener('keydown',e=>{
 });
 $('copyApproved').addEventListener('click',()=>{
   const list=S.regs.filter(r=>r.status==='approved').map(r=>r.email);
-  if(!list.length){toast('Одобренных пока нет');return;}
-  copyText(list.join(', '),'Скопировано адресов: '+list.length);
+  if(!list.length){toast('No approved registrations yet');return;}
+  copyText(list.join(', '),list.length+' addresses copied');
 });
 window.addEventListener('hashchange',()=>{const s=decodeURIComponent(location.hash.slice(1));if(s&&s!==S.event&&S.events.some(e=>e.slug===s))pick(s);});
 init();
