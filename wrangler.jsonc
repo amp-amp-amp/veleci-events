@@ -3,9 +3,10 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "veleci-events",
   "main": "src/worker.js",
+  "build": { "command": "node build.mjs" },
   "compatibility_date": "2026-10-01",
   "assets": {
-    "directory": "public",
+    "directory": "dist",
     "binding": "ASSETS",
     "run_worker_first": true
   },
@@ -23,10 +24,13 @@
   "vars": {
     "ACCESS_TEAM_DOMAIN": "vlcllc.cloudflareaccess.com",
     "ACCESS_AUD": "177847175723b03afd7f958f9a3ae63ecccb6dd7d4edfac3b3393f3da72b02ca",
-    "ADMIN_EMAILS": "ap@veleci.com,pevnitskiy@corp.enter.global"
+    // Super admins see every event; everyone else only the events that list them in "admins"
+    "SUPER_ADMINS": "ap@veleci.com"
   },
   // Secrets are set in the Cloudflare dashboard, never in this repository:
   // IP_SALT, TURNSTILE_SECRET (and later the Zoom credentials)
   "keep_vars": false,
+  // Daily at 03:17 UTC: delete applications 12 months after each event
+  "triggers": { "crons": ["17 3 * * *"] },
   "observability": { "enabled": true }
 }
